@@ -98,9 +98,9 @@ Breakpoints: phone 360–767, tablet 768–1279, desktop 1280–1919, wide 1920+
 ## Shared components
 
 **Header 0.1** (`shell/Header.tsx`). Fixed, on `--c-surface`, hairline below; hidden on Home and Promo.
-- Logo 0.1.1: greyscale at rest, colour on hover. It opens the site menu, and there is no other menu button; the spec had it link Home (Ewan, 2026-11-11).
+- Logo 0.1.1: greyscale at rest, colour on hover. It links Home, as in the spec, and Home then opens without the promo video (Ewan, 2026-11-29; from 2026-11-11 to then it opened the site menu).
 - Section title 0.1.2: the page title, replaced on scroll by the nearest section above the header line that has `data-header-title`.
-- Then the icon buttons: call 0.1.3 (reveals phone 0.1.6), mail 0.1.4 (opens the email field 0.1.7 and consent 0.1.8–0.1.10, and becomes the send button), search 0.1.5 (opens the search form), theme. On phones the theme switch moves into the menu.
+- Then the icon buttons: call 0.1.3 (reveals phone 0.1.6), mail 0.1.4 (opens the email field 0.1.7 and consent 0.1.8–0.1.10, and becomes the send button), search 0.1.5 (opens the search form), theme, and last the site menu button. On phones the theme switch moves into the menu.
 
 **Site menu** (`shell/SiteMenu.tsx`). Not in the spec; added 2026-10-25. Main sections in large type, the rest smaller, plus contacts, languages and theme. Lists: `menuMain` and `menuMore` in `lib/site.ts`. Pages 16/17 are deliberately left out: archive projects at first, product design under ID Lab since 2026-11-05, which the footer's ID Lab link 0.3.7 opens.
 
@@ -129,7 +129,7 @@ Numbers are the spec's page roles, keyed in `src/lib/routes.ts`. Russian address
 | # | Address | Page | Design notes |
 |---|---|---|---|
 | 1 | `/` | Home | Two 50/50 full-screen sliders (left public, right residential) with a floating logo. Pointing expands a half and pauses. Phones stack them. Always dark, no header or footer. |
-| 2 | `/promo` | Promo video | Full-screen, always dark. Also plays over Home once per browser session. Its end, Close, Escape or a click on it show Home; stopped, a click starts it. Until it starts: its first frame, or an image or GIF chosen in Studio → Promo video. |
+| 2 | `/promo` | Promo video | Full-screen, always dark. Also opens the site: over Home once per browser session, when the visit begins at Home, never when Home is reached from another page. Not in the menu. Its end, Close, Escape or a click on it show Home; stopped, a click starts it. Until it starts: its first frame, or an image or GIF chosen in Studio → Promo video. |
 | 3 | `/studio` | Studio and team | Mission, team strip with an open card, history timeline, journal covers, map and address, partner tiles. |
 | 4 | `/team/[slug]` | Person | Wide photo, role, name, quote, interests, achievements, projects, "ask me". Bare `/team` is still a stand-in. |
 | 5, 8, 16 | `/projects/{residential,public}/[slug]`, `/id-lab/[slug]` | Project | Shared template: strip and viewer, author, tags, concept/preview/process stages, sharing and short link, achievements, CTAs, recommendations. Price CTA 5.7-b appears on public projects only (page 8). |
@@ -149,8 +149,7 @@ Page frame: `SiteChrome` adds header, `main` and footer everywhere except Home a
 | `#6d6d6d`, `#d2d2d2` as literal colours | Their heirs `--c-muted`, `--c-line`, per theme | Tokens v1.0 |
 | Grey text on green footer | Graphite (spec colour is 2.5:1) | Confirmed in `Footer.module.css` |
 | One dark theme | Light and dark with a switch | Ewan, 2026-10-22 |
-| Header logo goes Home | Logo opens the site menu; Home is its first entry | Site menu work, 2026-10-25; Ewan, 2026-11-11 |
-| Home logo 1.1 opens promo | Opens Studio/Team; video plays by itself per session | Ewan, 2026-10-25 |
+| Home logo 1.1 opens promo | Opens Studio/Team; video plays by itself when a visit begins at Home | Ewan, 2026-10-25; 2026-11-29 |
 | Both sliders labelled "public interiors" | Left public, right residential | `lib/homeSlides.ts` |
 | Consent box behaviour 0.1.9 | Unticked by default, remembered once ticked | Confirmed, `lib/leads.ts` |
 | No navigation but the footer | Site menu | Ewan, 2026-10-25 |

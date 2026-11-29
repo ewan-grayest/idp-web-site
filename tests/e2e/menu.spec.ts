@@ -8,21 +8,23 @@ test.beforeEach(async ({ context, baseURL }) => {
 
 const panel = (page: import('@playwright/test').Page) => page.locator('[data-site-menu-panel]')
 
-test('The ID logo opens the menu, which leads to every main section; Home has none', async ({ page }) => {
+test('The menu button at the right leads to every main section; the ID logo leads Home; Home has none', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('[data-site-menu]')).toHaveCount(0)
   await page.goto('/studio')
   await page.waitForLoadState('networkidle')
-  // The ID logo 0.1.1 at the top left is the menu button, and there is no other one (Ewan, 2026-11-11)
+  // The ID logo 0.1.1 is a Home link again, and the menu has a button of its own, the last at the right (Ewan, 2026-11-29)
+  await expect(page.locator('header [data-spec="0.1.1"]')).toHaveAttribute('href', '/')
   await expect(page.locator('header [data-site-menu]')).toHaveCount(1)
-  await expect(page.locator('header [data-site-menu]')).toHaveAttribute('data-spec', '0.1.1')
-  await expect(page.locator('header [data-site-menu]')).toHaveText('ID')
+  await expect(page.locator('header [data-site-menu]')).not.toHaveAttribute('data-spec')
   await page.locator('header [data-site-menu]').click()
   const menu = page.getByRole('dialog', { name: 'Меню' })
   await expect(menu).toBeVisible()
   for (const name of ['Главная', 'Студия', 'Команда', 'Жилые интерьеры', 'Общественные интерьеры', 'Партнёры']) {
     await expect(menu.getByRole('navigation', { name: 'Разделы сайта' }).getByRole('link', { name })).toBeVisible()
   }
+  // The promo video only opens the site: the menu has no link to it (Ewan, 2026-11-29)
+  await expect(menu.locator('a[href$="/promo"]')).toHaveCount(0)
   // Archive projects were out of the menu and footer (Ewan, 2026-10-26); as product design they are under ID Lab,
   // which only the footer links to (Ewan, 2026-11-05)
   await expect(page.locator('a[href$="/projects/archive"]')).toHaveCount(0)

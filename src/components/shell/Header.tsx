@@ -11,7 +11,7 @@ import { checkLead, forgetRememberedConsent, sendLead } from '@/lib/leads'
 import { LEGAL_LINKS } from '@/lib/privacy'
 import { personPath, projectKinds, projectPath, type ProjectKind } from '@/lib/routes'
 import { applyTheme, currentTheme, THEME_EVENT, type Theme } from '@/lib/theme'
-import { MailIcon, MoonIcon, PhoneIcon, SearchIcon, SendIcon, SunIcon } from './Icons'
+import { MailIcon, MenuIcon, MoonIcon, PhoneIcon, SearchIcon, SendIcon, SunIcon } from './Icons'
 import { SiteMenu } from './SiteMenu'
 import styles from './Header.module.css'
 
@@ -194,10 +194,11 @@ export function Header({ title, phone, email: studioEmail }: { title: string; ph
   return (
     <header className={styles.header} data-spec="0.1">
       <div className={styles.left}>
-        {/* 0.1.1 opens the site menu, as before 2026-11-02; Home is the menu's first link (Ewan, 2026-11-11) */}
-        <SiteMenu buttonClassName={styles.logo} phone={phone} email={studioEmail} spec="0.1.1">
+        {/* 0.1.1 leads Home, as the spec has it, and Home then opens without the promo video; the site menu has its
+            own button at the right (Ewan, 2026-11-29; from 2026-11-11 to then the logo opened the menu) */}
+        <Link href="/" className={styles.logo} aria-label={t.header.home} data-spec="0.1.1">
           <span>ID</span>
-        </SiteMenu>
+        </Link>
         <span className="spec-id">0.1.1</span>
 
         {mode === 'search' ? (
@@ -292,6 +293,10 @@ export function Header({ title, phone, email: studioEmail }: { title: string; ph
         >
           {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
         </button>
+        {/* The site menu, not in the spec: the last button (Ewan, 2026-11-29) */}
+        <SiteMenu buttonClassName={styles.iconBtn} phone={phone} email={studioEmail}>
+          <MenuIcon />
+        </SiteMenu>
         <span className="spec-id">0.1.3–5</span>
       </div>
 

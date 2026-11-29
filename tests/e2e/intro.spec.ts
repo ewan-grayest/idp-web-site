@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
-// Home plays the promo video (page 2) by itself on each new visit, once per browser session.
+// Home plays the promo video (page 2) by itself on each new visit that begins at Home, once per browser session: the
+// video opens the site, and Home reached from any other page opens without it (Ewan, 2026-11-29).
 // Without an upload in Студия → Промо-видео it is the placeholder clip from public/.
 
 /** The Promo page goes Home through the router, which can take a few seconds on a busy dev server */
@@ -39,6 +40,41 @@ test('Closing the intro shows Home; the logo then opens the Studio page', async 
   await expect(page.locator('[data-spec="2"]')).toHaveCount(0)
   await page.locator('[data-spec="1.1"]').click()
   await expect(page).toHaveURL(/\/studio$/)
+})
+
+test('The video opens the site only at Home: a visit that begins elsewhere reaches Home without it', async ({ page }) => {
+  await page.goto('/studio')
+  await page.waitForLoadState('networkidle')
+  // The header logo 0.1.1 leads Home (Ewan, 2026-11-29)
+  await page.locator('header [data-spec="0.1.1"]').click()
+  await expect(page).toHaveURL(/\/$/)
+  await expect(page.locator('[data-spec="1.2"]')).toBeVisible()
+  await expect(page.locator('[data-spec="2"]')).toHaveCount(0)
+  // Nor when Home is opened afresh later in the same visit
+  await page.reload()
+  await expect(page.locator('[data-spec="1.2"]')).toBeVisible()
+  await expect(page.locator('[data-spec="2"]')).toHaveCount(0)
+})
+
+test('After the video, the Home logo opens Studio, and the header logo leads Home without the video', async ({ page }) => {
+  await page.goto('/')
+  await page.waitForLoadState('networkidle')
+  await expect(page.locator('[data-spec="2"][data-intro]')).toBeVisible()
+  await page.locator('[data-spec="2.1"]').click()
+  await expect(page.locator('[data-spec="2"]')).toHaveCount(0)
+  await page.locator('[data-spec="1.1"]').click()
+  await expect(page).toHaveURL(/\/studio$/)
+  await expect(page.locator('[data-spec="2"]')).toHaveCount(0)
+  await page.locator('header [data-spec="0.1.1"]').click()
+  await expect(page).toHaveURL(/\/$/)
+  await expect(page.locator('[data-spec="1.2"]')).toBeVisible()
+  await expect(page.locator('[data-spec="2"]')).toHaveCount(0)
+  // Back to Studio and forward to Home again: still no video
+  await page.goBack()
+  await expect(page).toHaveURL(/\/studio$/)
+  await page.goForward()
+  await expect(page.locator('[data-spec="1.2"]')).toBeVisible()
+  await expect(page.locator('[data-spec="2"]')).toHaveCount(0)
 })
 
 test('Escape closes the intro', async ({ page }) => {

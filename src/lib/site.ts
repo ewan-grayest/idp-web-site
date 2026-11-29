@@ -79,8 +79,11 @@ export const menuMain = [
   { key: 'partners', href: '/partners' },
 ] as const
 
+/**
+ * The promo video page /promo is not in the menu: the video opens the site, before Home, and that is the only place it
+ * is offered (Ewan, 2026-11-29). /promo and /?intro still play it for anyone who has the address.
+ */
 export const menuMore = [
-  { key: 'promo', href: '/promo' },
   { key: 'journal', href: '/studio#journal' },
   { key: 'lifestyle', href: '/journal' },
   { key: 'press', href: '/press' },
@@ -99,7 +102,9 @@ export const sisterSites = [
 ]
 
 /**
- * Set once the promo video has played over Home in this browser session; Home reads it on the server.
+ * Set on the first page of a visit, whichever it is (noteVisitBegun in lib/visits); Home reads it on the server and plays
+ * the promo video only without it, so only when the visit begins at Home (Ewan, 2026-11-29; until then it was set once
+ * the video had shown, and a visit that began elsewhere got the video on its way to Home).
  * A session cookie (Ewan, 2026-10-25): the video plays again on every new visit, i.e. after the browser is reopened.
  * Renamed from 'idp-intro', a one-year cookie, so browsers that kept the old one see the video again.
  */

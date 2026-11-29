@@ -7,7 +7,7 @@ import { useI18n } from '@/i18n/client'
 import { splitLocale } from '@/i18n/locales'
 import type { Contacts } from '@/lib/pages'
 import { headerVisible, sectionPage } from '@/lib/routes'
-import { noteVisit } from '@/lib/visits'
+import { noteVisit, noteVisitBegun } from '@/lib/visits'
 import { Header } from './Header'
 import { Footer } from './Footer'
 import styles from './SiteChrome.module.css'
@@ -19,6 +19,8 @@ import styles from './SiteChrome.module.css'
 export function SiteChrome({ children, contacts }: { children: React.ReactNode; contacts: Contacts }) {
   const { t } = useI18n()
   const { path } = splitLocale(usePathname() || '/')
+  // The first page of the visit has shown: Home no longer plays the promo video by itself (lib/visits)
+  useEffect(() => noteVisitBegun(), [])
   // For «Вернуться» on pages 12 and 15
   useEffect(() => noteVisit(path), [path])
 

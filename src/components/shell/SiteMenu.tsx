@@ -14,13 +14,13 @@ import { LanguageLinks } from './LanguageLinks'
 import styles from './SiteMenu.module.css'
 
 /**
- * Site menu: every section one click away, opened by the ID logo 0.1.1 at the top left of the header (Ewan, 2026-10-26;
- * a separate button at the right from 2026-11-02, back on the logo since 2026-11-11). Home has none. Not in the spec,
- * which only had the footer 0.3.5: added when Ewan found the site had no navigation (2026-10-25). The menu's first link
- * and its own logo lead to Home.
+ * Site menu: every section one click away, opened by the last button at the right of the header, while the ID logo
+ * 0.1.1 leads Home (Ewan, 2026-11-29; the logo opened the menu until 2026-11-02 and again from 2026-11-11 to then).
+ * Home has none. Not in the spec, which only had the footer 0.3.5: added when Ewan found the site had no navigation
+ * (2026-10-25). The menu's first link and its own logo lead to Home, which opens without the promo video.
  * Opens over the page; Escape or the cross closes it and gives focus back to the button; a link closes it too.
  */
-export function SiteMenu({ buttonClassName, children, phone, email, spec }: { buttonClassName: string; children: React.ReactNode; phone: string; email: string; spec?: string }) {
+export function SiteMenu({ buttonClassName, children, phone, email }: { buttonClassName: string; children: React.ReactNode; phone: string; email: string }) {
   const { t } = useI18n()
   const { path } = splitLocale(usePathname() || '/')
   const [open, setOpen] = useState(false)
@@ -92,7 +92,6 @@ export function SiteMenu({ buttonClassName, children, phone, email, spec }: { bu
         aria-label={t.menu.open}
         onClick={() => setOpen(true)}
         data-site-menu
-        data-spec={spec}
       >
         {children}
       </button>

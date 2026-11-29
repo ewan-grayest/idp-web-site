@@ -7,7 +7,6 @@ import { CloseIcon, PlayIcon, SoundIcon } from '@/components/shell/Icons'
 import { useI18n } from '@/i18n/client'
 import { Link } from '@/i18n/Link'
 import { firstFrameSrc, type VideoSource } from '@/lib/promo'
-import { INTRO_COOKIE } from '@/lib/site'
 import styles from './PromoVideo.module.css'
 
 /** Once the video has shown, coming back to Home in the same tab (back button) does not show it again. */
@@ -21,7 +20,8 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
  * page under it, the Promo page goes there (Ewan, 2026-11-12; until then a click paused it and a double click closed it).
  * While the video is stopped, a click anywhere on it starts it, as the play button does. The second click of a double
  * click is ignored, so a double click on the play button does not start the video and close it at once.
- * Once it has shown, on Home or at /promo, Home does not play it by itself again in this browser session.
+ * Home plays it by itself only on the page that opens the site (see noteVisitBegun in lib/visits), never when the
+ * visitor comes to Home from another page, and not again in this browser session (Ewan, 2026-11-29).
  * `autoplay` and `sound` come from the admin (Studio → Promo video, both on by default). With autoplay off it waits with
  * the play button. With sound on it starts with sound; browsers allow that only once the visitor has clicked or tapped on
  * the site, so on a first visit it starts muted with a hint, and the first click, tap or key press anywhere turns the
@@ -32,7 +32,7 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
  * itself, the play button shows and one click on it starts the video with sound.
  * `background`: the image shown until the video starts, a GIF included; without it, the video's first frame
  * (Ewan, 2026-11-12).
- * `intro`: the same video over Home on a visitor's first visit.
+ * `intro`: the same video over Home, when the visit begins there.
  */
 export function PromoVideo({
   sources,
@@ -120,9 +120,8 @@ export function PromoVideo({
 
   useEffect(() => {
     if (!open) return
-    // Seen: Home does not play it by itself again in this browser session, also after /promo
+    // Seen: not again over Home in this tab. The page frame has set the cookie that keeps the server from sending it
     introShown = true
-    document.cookie = `${INTRO_COOKIE}=1; Path=/; SameSite=Lax`
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && leave()
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)

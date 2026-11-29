@@ -192,7 +192,6 @@ const ru = {
       residential: 'Жилые интерьеры',
       public: 'Общественные интерьеры',
       partners: 'Партнёры',
-      promo: 'Видеопрезентация',
       journal: 'Online журнал',
       lifestyle: 'Стиль жизни',
       press: 'Пресса',

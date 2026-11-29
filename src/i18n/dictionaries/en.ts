@@ -183,7 +183,6 @@ const en: Dictionary = {
       residential: 'Residential interiors',
       public: 'Public interiors',
       partners: 'Partners',
-      promo: 'Video presentation',
       journal: 'Online journal',
       lifestyle: 'Lifestyle',
       press: 'Press',

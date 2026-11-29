@@ -133,7 +133,7 @@ To add a language: its code in `locales.ts`, a dictionary, the admin language an
 | `idp-theme` | localStorage | Chosen theme |
 | `idp.consent` | localStorage | Consent box remembered |
 | `idp-locale` | Cookie, 1 year | Language the visitor picked |
-| `idp-intro-session` | Session cookie | Promo video already shown, over Home or at `/promo` |
+| `idp-intro-session` | Session cookie | The visit has begun (set on its first page, whichever it is): Home plays the promo video only without it |
 
 Window events: `idp:theme` (theme changed), `idp:enquire` (open the enquiry form). Query flags: `?ids=1` (spec badges), `/?intro` (replay video), `?tags=a,b` (project filter).
 

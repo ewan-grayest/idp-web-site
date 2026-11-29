@@ -184,7 +184,6 @@ const zh: Dictionary = {
       residential: '住宅室内',
       public: '公共室内',
       partners: '合作伙伴',
-      promo: '视频介绍',
       journal: '在线杂志',
       lifestyle: '生活方式',
       press: '媒体报道',

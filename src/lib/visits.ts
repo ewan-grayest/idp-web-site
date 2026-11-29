@@ -1,3 +1,5 @@
+import { INTRO_COOKIE } from './site'
+
 /**
  * Pages seen in this tab since the site loaded, counted by the page frame on every client-side navigation.
  * «Вернуться» (12.2, 15.2) goes back only when there is a page of this site to go back to.
@@ -13,3 +15,13 @@ export function noteVisit(path: string) {
 
 export const cameFromSite = () =>
   seen > 1 || (!!document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1)
+
+/**
+ * Marks this browser session's visit as begun, on whatever page the visitor came in. The page frame calls it on every
+ * page, Home included. Home reads the cookie on the server, so the promo video plays only on the page that opens the
+ * site, before Home: Home reached from any other page of the site (the header logo, the menu, the footer, Back) opens
+ * without it, as does Home after a visit that began elsewhere (Ewan, 2026-11-29).
+ */
+export function noteVisitBegun() {
+  document.cookie = `${INTRO_COOKIE}=1; Path=/; SameSite=Lax`
+}

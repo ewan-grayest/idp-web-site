@@ -109,3 +109,10 @@ export const sisterSites = [
  * Renamed from 'idp-intro', a one-year cookie, so browsers that kept the old one see the video again.
  */
 export const INTRO_COOKIE = 'idp-intro-session'
+
+/**
+ * The promo video this browser showed last, by its row in Studio → Promo video, so the next showing brings the next
+ * video (nextPromo in lib/promo). Set when a video shows (notePromoShown in lib/visits), kept a year, as the language
+ * choice is (Ewan, 2026-12-08).
+ */
+export const PROMO_COOKIE = 'idp-promo'

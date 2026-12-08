@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { firstFrameSrc, promoBackgroundUrl } from '@/lib/promo'
+import { LANDSCAPE, filesFor, firstFrameSrc, nextPromo, promoBackgroundUrl, promoSources } from '@/lib/promo'
 import type { Media } from '@/payload-types'
 
 const media = (m: Partial<Media>) => ({ id: 1, createdAt: '', updatedAt: '', ...m }) as Media
@@ -30,5 +30,63 @@ describe('promo background image', () => {
     expect(promoBackgroundUrl(null)).toBeUndefined()
     expect(promoBackgroundUrl(7)).toBeUndefined()
     expect(promoBackgroundUrl(media({ url: '/file/film.mp4', mimeType: 'video/mp4' }))).toBeUndefined()
+  })
+})
+
+describe('promo video sources', () => {
+  const film = media({ url: '/file/film.mp4', mimeType: 'video/mp4' })
+  const upright = media({ url: '/file/film-vertical.mp4', mimeType: 'video/mp4' })
+
+  it('is the video alone when it has no vertical version', () => {
+    expect(promoSources(film)).toEqual([{ src: '/file/film.mp4', type: 'video/mp4' }])
+    expect(promoSources(film, null)).toEqual([{ src: '/file/film.mp4', type: 'video/mp4' }])
+  })
+  it('puts the landscape video first, for wide screens only, then the vertical one for every other screen', () => {
+    expect(promoSources(film, upright)).toEqual([
+      { src: '/file/film.mp4', type: 'video/mp4', media: LANDSCAPE },
+      { src: '/file/film-vertical.mp4', type: 'video/mp4' },
+    ])
+  })
+  it('is nothing without the video, even with a vertical version', () => {
+    expect(promoSources(null, upright)).toEqual([])
+    expect(promoSources(7)).toEqual([])
+    expect(promoSources(media({ url: null }))).toEqual([])
+  })
+})
+
+describe('next promo video', () => {
+  const list = [{ id: 'a' }, { id: 'b' }, { id: 'c' }]
+
+  it('starts with the first for a browser that has seen none', () => {
+    expect(nextPromo(list)?.id).toBe('a')
+    expect(nextPromo(list, '')?.id).toBe('a')
+  })
+  it('brings the one after the last seen, round and round', () => {
+    expect(nextPromo(list, 'a')?.id).toBe('b')
+    expect(nextPromo(list, 'b')?.id).toBe('c')
+    expect(nextPromo(list, 'c')?.id).toBe('a')
+  })
+  it('starts again with the first when the last seen video is gone', () => {
+    expect(nextPromo(list, 'removed')?.id).toBe('a')
+  })
+  it('keeps showing a lone video, and has none to show for an empty list', () => {
+    expect(nextPromo([{ id: 'a' }], 'a')?.id).toBe('a')
+    expect(nextPromo([], 'a')).toBeUndefined()
+  })
+})
+
+describe('promo video files per language', () => {
+  const ru = { video: 1, videoVertical: 2 }
+
+  it('plays a language\'s own video with its own vertical version, or none, never the Russian one', () => {
+    expect(filesFor({ video: 3, videoVertical: 4 }, ru)).toEqual({ video: 3, videoVertical: 4 })
+    expect(filesFor({ video: 3, videoVertical: null }, ru)).toEqual({ video: 3, videoVertical: null })
+  })
+  it('plays the Russian video and its vertical version in a language without a video of its own', () => {
+    expect(filesFor({ video: null, videoVertical: 4 }, ru)).toBe(ru)
+    expect(filesFor({}, ru)).toBe(ru)
+  })
+  it('keeps the Russian files in Russian', () => {
+    expect(filesFor(ru)).toBe(ru)
   })
 })

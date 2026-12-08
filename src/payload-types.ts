@@ -1241,11 +1241,35 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Studio {
   id: number;
   /**
-   * Shows over Home on a visitor's first visit and at /promo; the switches below set how. When it ends, is closed or is clicked, Home opens. MP4 (H.264) works in every browser. Until a file is added, a placeholder plays.
+   * Shown over Home on a visitor's first visit and at /promo; the switches below set how. Each showing takes the next video in the list, round and round: the visitor's browser remembers which one they saw last. When it ends, is closed or is clicked, Home opens. Until the list has a video, a placeholder plays.
    */
-  promoVideo?: (number | null) | Media;
+  promoVideos?:
+    | {
+        /**
+         * Landscape: for computers, tablets and phones turned sideways. MP4 (H.264) works in every browser. The English and Chinese site can have a video of its own: switch «Content language» at the top. Without one, it shows the Russian video.
+         */
+        video?: (number | null) | Media;
+        /**
+         * Optional. For screens taller than they are wide: phones and tablets held upright. Without it they show the video above, cropped at the sides. An English or Chinese video of its own comes only with a vertical version of its own, not the Russian one.
+         */
+        videoVertical?: (number | null) | Media;
+        /**
+         * Off: the video stays in the list, but visitors do not see it.
+         */
+        show?: boolean | null;
+        /**
+         * Full-screen under the play button: while the video loads, waits for a click, or the browser does not start it by itself.
+         */
+        background?: ('frame' | 'image') | null;
+        /**
+         * Fills the screen, as the video does, on phones too. A GIF moves; visitors who asked their system for less motion see its first frame.
+         */
+        backgroundImage?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
   /**
-   * Off: Home opens straight away and the video stays at /promo. /?intro shows it anyway, to check it.
+   * Off: Home opens straight away and the videos stay at /promo. /?intro shows them anyway, to check: each time it opens, the next video.
    */
   introOnFirstVisit?: boolean | null;
   promoAutoplay?: boolean | null;
@@ -1253,14 +1277,6 @@ export interface Studio {
    * Browsers do not let a video start with sound by itself until the visitor has clicked or tapped: it then plays muted with a hint, and the first click or tap turns the sound on. Off: the video plays muted and the sound button turns it on.
    */
   promoSound?: boolean | null;
-  /**
-   * Full-screen under the play button: while the video loads, waits for a click, or the browser does not start it by itself.
-   */
-  promoBackground?: ('frame' | 'image') | null;
-  /**
-   * Fills the screen, as the video does. A GIF moves; visitors who asked their system for less motion see its first frame.
-   */
-  promoBackgroundImage?: (number | null) | Media;
   mission?: string | null;
   vision?: string | null;
   history?:
@@ -1427,12 +1443,19 @@ export interface SiteSetting {
  * via the `definition` "studio_select".
  */
 export interface StudioSelect<T extends boolean = true> {
-  promoVideo?: T;
+  promoVideos?:
+    | T
+    | {
+        video?: T;
+        videoVertical?: T;
+        show?: T;
+        background?: T;
+        backgroundImage?: T;
+        id?: T;
+      };
   introOnFirstVisit?: T;
   promoAutoplay?: T;
   promoSound?: T;
-  promoBackground?: T;
-  promoBackgroundImage?: T;
   mission?: T;
   vision?: T;
   history?:

@@ -12,3 +12,12 @@ export const requiredInRussian = {
   validate: ((value, { req }) =>
     req.locale !== defaultLocale || (typeof value === 'string' && value.trim() !== '') || req.t('validation:required')) as Validate<string>,
 } as const
+
+/**
+ * The same for a translatable upload: a Russian file is required, and the other languages show it until they have one
+ * of their own (Studio → Promo video, Ewan, 2026-12-08).
+ */
+export const requiredUploadInRussian = {
+  localized: true,
+  validate: ((value, { req }) => req.locale !== defaultLocale || value != null || req.t('validation:required')) as Validate<unknown>,
+} as const

@@ -2,10 +2,11 @@ import { getPayload, type Where } from 'payload'
 import config from '@payload-config'
 
 import { dictionaries } from '@/i18n/dictionaries'
+import { defaultLocale } from '@/i18n/locales'
 import { getLocale } from '@/i18n/server'
 import type { Person, Project } from '@/payload-types'
 import type { TimelineEvent } from '@/components/shared/Timeline'
-import { promoBackgroundUrl, type VideoSource } from './promo'
+import { filesFor, nextPromo, promoBackgroundUrl, promoSources, type VideoSource } from './promo'
 import { mediaFocus, mediaUrl, partnerPath, personPath, pickMedia, projectPath } from './projects'
 import { getSettings } from './settings'
 import { asVisitor } from './published'
@@ -78,8 +79,14 @@ const placeholderVideo: VideoSource[] = [
   { src: '/promo-placeholder.webm', type: 'video/webm; codecs="vp9"' },
 ]
 
-/** Page 2 video: the upload in «Студия» → «Промо-видео», else the placeholder clip. */
+/**
+ * Page 2 video: the next one in «Студия» → «Промо-видео» for this browser, else the placeholder clip. Each video has a
+ * file per language, the Russian one where a language has none, and may have a vertical version for phones
+ * (Ewan, 2026-12-08).
+ */
 export type PromoVideoData = {
+  /** The video's row in the list, remembered once it shows (PROMO_COOKIE in lib/site); none for the placeholder */
+  id?: string
   sources: VideoSource[]
   placeholder: boolean
   /** Studio → Promo video switches (Ewan, 2026-10-28); a setting never saved counts as on */
@@ -92,26 +99,39 @@ export type PromoVideoData = {
   backgroundFocus?: string
 }
 
-export async function getPromoVideo(): Promise<PromoVideoData> {
+/** `last`: the video this browser showed last, from PROMO_COOKIE */
+export async function getPromoVideo(last?: string): Promise<PromoVideoData> {
   const payload = await getPayload({ config })
-  const studio = await payload.findGlobal({
-    ...asVisitor,
-    slug: 'studio',
-    depth: 1,
-    select: { promoVideo: true, introOnFirstVisit: true, promoAutoplay: true, promoSound: true, promoBackground: true, promoBackgroundImage: true },
-  })
+  const locale = await getLocale()
+  const read = (lang: typeof locale) =>
+    payload.findGlobal({
+      ...asVisitor,
+      slug: 'studio',
+      locale: lang,
+      // A language's own files only: filesFor decides when the Russian ones stand in
+      fallbackLocale: false,
+      depth: 1,
+      select: { promoVideos: true, introOnFirstVisit: true, promoAutoplay: true, promoSound: true },
+    })
+  const [studio, russian] = await Promise.all([read(locale), locale === defaultLocale ? undefined : read(defaultLocale)])
   const options = {
     firstVisit: studio.introOnFirstVisit !== false,
     autoplay: studio.promoAutoplay !== false,
     sound: studio.promoSound !== false,
+  }
+  // Hidden videos and rows without a file are skipped
+  const videos = (studio.promoVideos ?? []).flatMap((row) => {
+    const { id, show, background, backgroundImage } = row
+    const files = filesFor(row, russian?.promoVideos?.find((r) => r.id === id))
+    const sources = promoSources(files.video, files.videoVertical)
+    if (!id || show === false || !sources.length) return []
     // «Картинку» with no image picked falls back to the first frame
-    background: studio.promoBackground === 'image' ? promoBackgroundUrl(studio.promoBackgroundImage) : undefined,
-    backgroundFocus: studio.promoBackground === 'image' ? mediaFocus(studio.promoBackgroundImage) : undefined,
-  }
-  const file = studio.promoVideo
-  if (file && typeof file === 'object' && file.url) {
-    return { sources: [{ src: file.url, type: file.mimeType ?? undefined }], placeholder: false, ...options }
-  }
+    const image = background === 'image' ? backgroundImage : undefined
+    const url = promoBackgroundUrl(image)
+    return [{ id, sources, background: url, backgroundFocus: url ? mediaFocus(image) : undefined }]
+  })
+  const video = nextPromo(videos, last)
+  if (video) return { ...video, placeholder: false, ...options }
   return { sources: placeholderVideo, placeholder: true, ...options }
 }
 

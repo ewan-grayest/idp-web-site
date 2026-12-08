@@ -7,6 +7,7 @@ import { CloseIcon, PlayIcon, SoundIcon } from '@/components/shell/Icons'
 import { useI18n } from '@/i18n/client'
 import { Link } from '@/i18n/Link'
 import { firstFrameSrc, type VideoSource } from '@/lib/promo'
+import { notePromoShown } from '@/lib/visits'
 import styles from './PromoVideo.module.css'
 
 /** Once the video has shown, coming back to Home in the same tab (back button) does not show it again. */
@@ -33,8 +34,12 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
  * `background`: the image shown until the video starts, a GIF included; without it, the video's first frame
  * (Ewan, 2026-11-12).
  * `intro`: the same video over Home, when the visit begins there.
+ * `id`: the video's row in Studio → Promo video. Once it shows, the browser remembers it, and the next showing brings the
+ * next video in the list (Ewan, 2026-12-08). `sources` may hold a vertical version, which the browser takes on screens
+ * taller than wide (LANDSCAPE in lib/promo).
  */
 export function PromoVideo({
+  id,
   sources,
   placeholder,
   intro,
@@ -43,6 +48,7 @@ export function PromoVideo({
   background,
   backgroundFocus,
 }: {
+  id?: string
   sources: VideoSource[]
   placeholder?: boolean
   intro?: boolean
@@ -122,10 +128,11 @@ export function PromoVideo({
     if (!open) return
     // Seen: not again over Home in this tab. The page frame has set the cookie that keeps the server from sending it
     introShown = true
+    if (id) notePromoShown(id)
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && leave()
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- leave() only reads refs and props that never change here
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- leave() and id only read refs and props that never change here
   }, [open])
 
   // Sound switched off in the admin: muted from the start (and a muted video may always start by itself)
@@ -212,7 +219,7 @@ export function PromoVideo({
           onEnded={leave}
         >
           {sources.map((s) => (
-            <source key={s.src} src={background ? s.src : firstFrameSrc(s.src)} type={s.type} />
+            <source key={s.src} src={background ? s.src : firstFrameSrc(s.src)} type={s.type} media={s.media} />
           ))}
         </video>
         {background && <Background src={background} focus={backgroundFocus} hidden={started} />}

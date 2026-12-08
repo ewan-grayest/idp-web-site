@@ -1,4 +1,4 @@
-import { INTRO_COOKIE } from './site'
+import { INTRO_COOKIE, PROMO_COOKIE } from './site'
 
 /**
  * Pages seen in this tab since the site loaded, counted by the page frame on every client-side navigation.
@@ -24,4 +24,9 @@ export const cameFromSite = () =>
  */
 export function noteVisitBegun() {
   document.cookie = `${INTRO_COOKIE}=1; Path=/; SameSite=Lax`
+}
+
+/** Remembers the promo video that just showed, so the next showing, in this visit or a later one, brings the next one. */
+export function notePromoShown(id: string) {
+  document.cookie = `${PROMO_COOKIE}=${encodeURIComponent(id)}; Path=/; Max-Age=31536000; SameSite=Lax`
 }

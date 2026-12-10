@@ -44,7 +44,7 @@
 }
 .dot {
   width: 44px; height: 44px; border-radius: 50%;
-  background: var(--c-light); color: var(--c-on-green);
+  background: var(--c-text); color: var(--c-bg);
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
   transition: background var(--d-hover);
@@ -56,16 +56,16 @@
   background: var(--c-ground); color: var(--c-light);
   display: flex; flex-direction: column; gap: 2px;
   padding: 10px 14px; font: 400 14px/18px var(--font);
-  border-left: 3px solid var(--c-green);
+  border-left: 3px solid var(--c-accent); border-radius: 0 var(--radius) var(--radius) 0;
   animation: label-in var(--d-hover) ease-out;
 }
 .hotspot[data-side='left'] .label {
   left: auto; right: 54px; max-width: max(120px, calc(var(--x) * 1cqw - 70px));
-  border-left: 0; border-right: 3px solid var(--c-green);
+  border-left: 0; border-right: 3px solid var(--c-accent); border-radius: var(--radius) 0 0 var(--radius);
 }
 .hotspot[data-edge='top'] .label { top: 0; transform: none; }
 .hotspot[data-edge='bottom'] .label { top: auto; bottom: 0; transform: none; }
-.hotspot:hover .dot, .hotspot:focus-visible .dot { background: var(--c-green); }
+.hotspot:hover .dot, .hotspot:focus-visible .dot { background: var(--c-accent-fill); color: var(--c-on-accent); }
 .hotspot[data-no-shop] { cursor: default; }
 @keyframes label-in { from { opacity: 0; } }
 .name { font: 500 17px/22px var(--font); color: var(--c-light); }
@@ -79,21 +79,21 @@
   display: flex; align-items: center; justify-content: center; cursor: pointer;
   transition: color var(--d-hover), border-color var(--d-hover);
 }
-.btn:hover, .btn[aria-pressed='true'] { color: var(--c-accent-text); border-color: var(--c-green); }
+.btn:hover, .btn[aria-pressed='true'] { color: var(--c-accent-text); border-color: var(--c-accent); }
 .btn:disabled { opacity: 0.35; cursor: default; }
 .btn:disabled:hover { color: var(--c-light); border-color: var(--c-light); }
 
-/* 5.1.5: green while the photo has products, filled green while they show */
-.tags[data-has-products] { color: var(--c-accent-text); border-color: var(--c-green); }
-.tags[aria-pressed='true'] { background: var(--c-green); color: var(--c-on-green); }
+/* 5.1.5: orange while the photo has products, filled orange while they show */
+.tags[data-has-products] { color: var(--c-accent-text); border-color: var(--c-accent); }
+.tags[aria-pressed='true'] { background: var(--c-accent-fill); border-color: var(--c-accent-fill); color: var(--c-on-accent); }
 .blink {
   position: absolute; inset: -1.5px; border-radius: 50%; pointer-events: none;
   animation: blink 1.6s ease-in-out 0.3s 1 both;
 }
 @keyframes blink {
-  0% { box-shadow: 0 0 0 0 rgba(141, 198, 63, 0); }
-  45% { box-shadow: 0 0 0 10px rgba(141, 198, 63, 0.45); background: rgba(141, 198, 63, 0.25); }
-  100% { box-shadow: 0 0 0 18px rgba(141, 198, 63, 0); background: transparent; }
+  0% { box-shadow: 0 0 0 0 transparent; }
+  45% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--c-accent) 45%, transparent); background: color-mix(in srgb, var(--c-accent) 25%, transparent); }
+  100% { box-shadow: 0 0 0 18px transparent; background: transparent; }
 }
 @media (prefers-reduced-motion: reduce) {
   .blink, .label { animation: none; }

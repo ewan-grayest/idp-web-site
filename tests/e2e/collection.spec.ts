@@ -5,14 +5,14 @@ import { expect, test, type Page } from '@playwright/test'
 const chip = (page: Page, name: string) => page.locator('[data-spec="7.1.2"]', { hasText: name })
 const cardLinks = (page: Page) => page.locator('[data-spec="7.2.2"]')
 
-test('Picked tags turn green; «Выбрать» keeps only projects with all of them', async ({ page }) => {
+test('Picked tags turn orange; «Выбрать» keeps only projects with all of them', async ({ page }) => {
   await page.goto('/projects/residential')
   await page.waitForLoadState('networkidle')
   for (const name of ['Квартира', 'Москва', 'Минимализм']) {
     await chip(page, name).click()
     await expect(chip(page, name)).toHaveAttribute('aria-pressed', 'true')
   }
-  await expect(chip(page, 'Квартира')).toHaveCSS('background-color', 'rgb(141, 198, 63)')
+  await expect(chip(page, 'Квартира')).toHaveCSS('background-color', 'rgb(212, 65, 14)') // --c-accent-fill #d4410e
   await expect(page.getByText('Выбрано 3 из 5')).toBeVisible()
   await page.locator('[data-spec="7.1.3"]').click()
   await expect(page).toHaveURL(/\/projects\/residential\?tags=flat,moscow,minimal$/)

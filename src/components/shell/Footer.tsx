@@ -9,7 +9,7 @@ import { SITE_VERSION } from '@/lib/version'
 import { LanguageLinks } from './LanguageLinks'
 import styles from './Footer.module.css'
 
-/** Footer 0.3: full width green band, link columns on the 80% grid. */
+/** Footer 0.3: full width slate band, titled link columns on the content grid. */
 export function Footer({ social }: { social: Contacts['social'] }) {
   const { t } = useI18n()
   return (
@@ -30,6 +30,9 @@ export function Footer({ social }: { social: Contacts['social'] }) {
         <div className={styles.columns} data-spec="0.3.5">
           {footerColumns.map((col) => (
             <nav key={col.key} aria-label={t.footer.columns[col.key]} className={styles.col}>
+              <p className={styles.colHead} aria-hidden>
+                {t.footer.columns[col.key]}
+              </p>
               {col.links.map((l) => (
                 <Link key={l.key} href={l.href}>
                   {t.footer.links[l.key]}

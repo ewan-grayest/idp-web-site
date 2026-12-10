@@ -36,6 +36,10 @@ const zh: Dictionary = {
     inProgress: '页面建设中。',
     back: '返回',
   },
+  closing: {
+    title: '聊聊您的室内设计',
+    note: '留下您的邮箱，我们会回信详细介绍。',
+  },
   kinds: {
     residential: '住宅项目',
     public: '公共空间项目',

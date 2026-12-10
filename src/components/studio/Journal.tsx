@@ -9,7 +9,7 @@ import styles from './Studio.module.css'
 export type Issue = { key: string; number: number; when: string; title: string; cover?: string; coverFocus?: string; link?: string }
 
 /**
- * 3.4 online journal: covers 3.4.2 scroll sideways, newest on the left; the date and number bar 3.4.3 turns green on hover.
+ * 3.4 online journal: covers 3.4.2 scroll sideways as gallery cards, newest on the left; the date and number 3.4.3 turn orange on hover.
  * The spec's click is "a pop-up, or «Получить экземпляр»": an issue with a link (Joomag etc.) opens the magazine
  * in a new tab and keeps «Получить экземпляр» under the cover; an issue without one opens that enquiry from the cover,
  * with the journal and issue as its context. (Ewan, 2026-10-25: the journal should open, not ask for an e-mail.)

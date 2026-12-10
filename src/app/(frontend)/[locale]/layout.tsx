@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from 'next'
 import { headers } from 'next/headers'
-// Roboto, the spec's typeface (slide 1), self-hosted: no font CDN requests. Free under the SIL Open Font
-// License 1.1, which allows commercial use and serving the files from our own site (Ewan, 2026-11-11).
-// Variable font: one file per alphabet holds every weight from 100 to 900, so any weight in the CSS or
-// bold/italic in admin rich text renders as drawn rather than faked by the browser. The browser fetches only
-// the alphabets (Latin, Cyrillic, ...) and styles a page uses: 65 KB for a Russian page, about 60 KB more
-// where an arrow or other symbol (such as «↗») needs Roboto's symbol files.
-import '@fontsource-variable/roboto/wght.css'
-import '@fontsource-variable/roboto/wght-italic.css'
+// Source Serif 4 for titles and Inter for text (Ewan, 2026-12-10; Roboto until then), self-hosted: no font CDN
+// requests. Both are free under the SIL Open Font License 1.1, which allows commercial use and serving the files from
+// our own site (the fonts must be free, Ewan, 2026-11-11). Variable fonts: one file per alphabet holds every weight, so
+// any weight in the CSS or bold/italic in admin rich text renders as drawn. The browser fetches only the alphabets
+// (Latin, Cyrillic, ...) and styles a page uses: about 55 KB of Cyrillic for a Russian page in both families.
+import '@fontsource-variable/source-serif-4/wght.css'
+import '@fontsource-variable/source-serif-4/wght-italic.css'
+import '@fontsource-variable/inter/wght.css'
+import '@fontsource-variable/inter/wght-italic.css'
 import '@/styles/globals.css'
 
 import { CookieNotice } from '@/components/shell/CookieNotice'
@@ -39,10 +40,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f7f7f7' },
-    { media: '(prefers-color-scheme: dark)', color: '#161616' },
-  ],
+  // The slate header, in both themes (--c-slate)
+  themeColor: '#303b4b',
 }
 
 // ?ids=1 shows the spec's component IDs as green badges, for traceability review

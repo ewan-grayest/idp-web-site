@@ -34,7 +34,7 @@ export function SpecInspector() {
     <ul>{items.map(({ id, count }) => <li key={id}><button type="button" onClick={() => {
       const el = [...document.querySelectorAll<HTMLElement>('[data-spec]')].find((node) => node.dataset.spec === id)
       el?.scrollIntoView({ block: 'center', behavior: 'smooth' })
-      el?.animate([{ outline: '3px solid #8dc63f' }, { outline: '3px solid transparent' }], { duration: 1600 })
+      el?.animate([{ outline: '3px solid #f4511c' }, { outline: '3px solid transparent' }], { duration: 1600 })
     }}>{id}<span>{count > 1 ? `×${count}` : ''}</span></button></li>)}</ul>
   </aside>
 }

@@ -40,7 +40,7 @@
   display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation;
   transition: color var(--d-hover), border-color var(--d-hover);
 }
-.play:hover { color: var(--c-accent-text); border-color: var(--c-green); }
+.play:hover { color: var(--c-accent-text); border-color: var(--c-accent); }
 
 .close, .sound { border: 0; padding: 0; background: none; cursor: pointer; }
 .close {
@@ -57,14 +57,14 @@
 
 .bar { position: absolute; left: 48px; right: 280px; bottom: 62px; height: 2px; background: rgba(210, 210, 210, 0.2); z-index: 3; }
 .sound ~ .bar { left: 96px; }
-.fill { height: 2px; background: var(--c-green); }
+.fill { height: 2px; background: var(--c-accent); }
 
 .team {
   position: absolute; right: 48px; bottom: 48px; z-index: 3;
-  font: 500 15px/20px var(--font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-mid);
+  font: var(--t-action); color: var(--c-mid);
   padding: 8px 0; border-bottom: 2px solid transparent; transition: color var(--d-hover), border-color var(--d-hover);
 }
-.team:hover { color: var(--c-light); border-bottom-color: var(--c-green); }
+.team:hover { color: var(--c-light); border-bottom-color: var(--c-accent); }
 
 @media (max-width: 767px) {
   .close { top: 12px; right: 12px; }

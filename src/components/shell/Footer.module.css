@@ -1,16 +1,11 @@
-/* Graphite text on green (confirmed; spec #6d6d6d on green is 2.5:1) */
+/* Footer 0.3: the slate utility ending, white bold column headings over muted links (Ewan, 2026-12-10; a green band until then) */
 .footer {
-  background: var(--c-green);
-  color: var(--c-on-green);
-  padding: 40px 0 36px;
+  background: var(--c-slate);
+  color: var(--c-on-slate-2);
+  padding: 80px 0 96px;
 }
-.footer a { color: var(--c-on-green); }
-.footer a:hover {
-  color: var(--c-on-green);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
+.footer a { color: var(--c-on-slate-2); transition: color var(--d-hover); }
+.footer a:hover { color: var(--c-on-slate); }
 
 .inner {
   width: var(--content-w);
@@ -18,45 +13,50 @@
   margin-inline: auto;
   display: flex;
   flex-direction: column;
-  gap: var(--s-5);
+  gap: var(--s-6);
 }
 
 .social {
   list-style: none;
   margin: 0;
-  padding: 0 0 20px;
-  border-bottom: 1.5px solid var(--c-on-green);
+  padding: 0 0 28px;
+  border-bottom: 1px solid color-mix(in srgb, var(--c-on-slate) 16%, transparent);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--gutter);
-  font: 500 14px/20px var(--font);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: var(--t-action);
 }
+.footer .social a { color: var(--c-on-slate); }
+.footer .social a:hover { color: var(--c-on-slate); text-decoration: underline; text-decoration-color: var(--c-accent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
 .columns {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--gutter);
-  font: 400 15px/28px var(--font);
+  font: 400 16px/21px var(--font);
 }
-.col { display: flex; flex-direction: column; }
+.col { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.colHead { margin: 0 0 4px; font: var(--t-action); color: var(--c-on-slate); }
 
 .bottom { display: flex; gap: var(--s-3); align-items: center; flex-wrap: wrap; }
+/* Sister brands: secondary buttons on slate */
 .sister {
   display: inline-flex;
   align-items: center;
-  height: 44px;
-  padding: 0 24px;
-  border: 1.5px solid var(--c-on-green);
-  font: 500 14px var(--font);
-  letter-spacing: 0.06em;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  background: var(--c-slate-raised);
+  font: var(--t-action);
+  transition: background-color var(--d-hover);
 }
-.footer .sister:hover { background: var(--c-on-green); color: var(--c-green); text-decoration: none; }
+.footer .sister { color: var(--c-on-slate); }
+.footer .sister:hover { background: color-mix(in srgb, var(--c-slate-raised) 78%, var(--c-on-slate)); }
+.footer .sister[aria-disabled='true'] { color: var(--c-on-slate-2); }
 .copy { margin-left: auto; font: var(--t-small); }
 
 /* Site languages: the same bar as on Home (LanguageLinks `pill`); the header has no language button */
-.footer .langs { margin-left: auto; background: #23221f; }
+.footer .langs { margin-left: auto; background: var(--c-slate-raised); }
 .langs + .copy { margin-left: 0; }
 
 /* Cookie settings and the note on Meta's networks */
@@ -65,23 +65,25 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--c-on-green);
+  color: var(--c-on-slate-2);
   font: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
 }
+.cookieBtn:hover { color: var(--c-on-slate); }
 .meta { margin: 0; }
-.footer .langs a { color: rgba(245, 242, 236, 0.72); }
-.footer .langs a:hover, .footer .langs a[aria-current='true'] { color: #f5f2ec; text-decoration: none; }
 
 @media (max-width: 1279px) {
-  .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-4); }
+  .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-5); }
 }
 @media (max-width: 767px) {
+  .footer { padding: 48px 0 64px; }
+  .inner { gap: var(--s-5); }
   .social { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
   .columns { grid-template-columns: 1fr; }
-  .col a { padding: 8px 0; }
+  .col { gap: 0; }
+  .col a { padding: 10px 0; }
   .copy { margin-left: 0; width: 100%; }
   .footer .langs { margin-left: 0; }
 }

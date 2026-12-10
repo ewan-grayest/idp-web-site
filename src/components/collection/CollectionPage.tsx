@@ -4,6 +4,7 @@ import Image from 'next/image'
 import styles from '@/components/collection/Collection.module.css'
 import { TagFilter } from '@/components/collection/TagFilter'
 import base from '@/components/project/Project.module.css'
+import { ClosingCall } from '@/components/shared/ClosingCall'
 import { EnquireButton } from '@/components/shared/EnquireButton'
 import { Rise } from '@/components/shared/Rise'
 import { Link } from '@/i18n/Link'
@@ -84,14 +85,14 @@ export async function CollectionPage({ kind, tags: tagsParam }: { kind: ProjectK
           )}
         </section>
 
-        <section className={`${base.sec} ${base.ctaRow}`} data-spec="7.3">
+        <ClosingCall title={t.closing.title} note={t.closing.note} spec="7.3">
           <EnquireButton
             label={p.learnMore}
             spec="7.3.1"
             context={`${p.learnMore} · ${t.pages[pageId]}`}
             entity={{ type: 'page', ref: `projects-${kind}` }}
           />
-        </section>
+        </ClosingCall>
       </Rise>
     </article>
   )

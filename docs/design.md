@@ -1,18 +1,18 @@
 # Design specification
 
-Describes the design as built. Last checked against the code on 2026-11-03.
+Describes the design as built. Last checked against the code on 2026-12-10.
 
 ## Sources, in order of precedence
 
 1. **Owner decisions**: dated `(Ewan, YYYY-MM-DD)` in code comments and in the README's "Content and scope decisions".
-2. **Design tokens v1.0**: `src/styles/tokens.css`. They replace most of the spec's colours and add the type sizes the spec leaves open; the typeface is the spec's Roboto.
+2. **Design tokens**: `src/styles/tokens.css`. Since 2026-12-10 they carry the editorial studio design (below), which replaces the spec's colours and typeface; the page roles, components and their IDs are still the spec's.
 3. **Technical specification**: `../technical specifications.pptx`, in the parent `IDP Site/` folder, not in this repo. It defines the page numbers and component IDs. Six slides, in Russian.
 
 The README also names a "Tools and tech stack" doc and an "IDP Site design" canvas. Neither is in the repo, and the code and this file do not depend on them.
 
 ## Direction
 
-Editorial and photo-led, for an interior design studio. Light theme: warm paper, ink text, light-weight Roboto display type. Dark theme: warm graphite, tuned to match. Photos are wide and bleed to the edges. The spec's green `#8dc63f` is the single accent. Corners are nearly square (`--radius: 2px`).
+The editorial studio design (Ewan, 2026-12-10), taken from a design guide for a creative-workbench site. Only the visual language was taken, none of that site's name, logo, artwork or content. Sturdy serif titles over clean sans text; slate, white and cool paper grey as the setting; small orange actions; one electric-blue band. The photos carry most of the colour. Slate frames the page: the header, the Studio opening and the footer. White and cool grey carry the explanations. Photos and sheets of work have soft 10px corners and lift off the page with broad shadows, and gallery cards have 24px corners. Studio, project pages and project lists end with an illustrated closing call. Until 2026-12-10 the site used Roboto on warm grey with the spec's green `#8dc63f` and square corners.
 
 ## Colour
 
@@ -20,21 +20,37 @@ Always use the variable. Contrast figures are from `tokens.css`.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--c-bg` | `#f5f2ec` | `#151412` | Page |
-| `--c-surface` | `#ece7de` | `#1e1c1a` | Cards, header, forms |
-| `--c-raised` | `#e4ded3` | `#282623` | Search panel, menus |
-| `--c-line` | `#d9d4cb` | `#34312c` | Hairlines, timeline track |
-| `--c-text` | `#1c1b19` (15.6:1) | `#e6e1d8` (14.9:1) | Primary text |
-| `--c-text-2` | `#4a4843` (8.4:1) | `#bdb7ad` (9.6:1) | Secondary body |
-| `--c-muted` | `#6d6a64` (4.8:1) | `#9c978e` (6.6:1) | Captions, meta |
-| `--c-action` | `#6d6a64` | `#8a857c` (5.0:1) | Text actions at rest |
-| `--c-accent-text` | `#46701a` (5.2:1) | `#8dc63f` (9.4:1) | Green used as text; focus ring |
-| `--c-tag-bg` / `--c-tag-text` | `#ece7de` / `#1c1b19` | `#2a2825` / `#e6e1d8` | Tag chips at rest |
-| `--c-photo-ph` | `#d8d0c3` | `#2c2a27` | Photo placeholder |
+| `--c-bg` | `#ffffff` | `#222a36` | Page |
+| `--c-surface` | `#ebedee` | `#2a3341` | Cool work surface: stage text, timeline card, closing-call stage, secondary buttons |
+| `--c-raised` | `#f3f4f5` | `#343e4d` | Menus, photo backing |
+| `--c-line` | `#d5d9de` | `#414b5a` | Hairlines, timeline track |
+| `--c-field` | `#bbbec3` | `#5b6574` | 1px inset edge of text fields |
+| `--c-text` | `#303b4b` (11.3:1) | `#f1f3f5` (13.0:1) | Primary text, slate ink |
+| `--c-text-2` | `#5d6673` (5.8:1) | `#c5cad1` (7.7:1) | Explanatory paragraphs |
+| `--c-muted` | `#646b76` (5.4:1) | `#a7acb4` (4.7:1) | Captions, meta |
+| `--c-action` | `#5f6672` | `#a7acb4` | Quiet text actions at rest |
+| `--c-accent-text` | `#c2390a` (5.4:1) | `#ff8a5c` (4.7:1) | Orange used as text: guide links, labels; focus ring |
+| `--c-tag-bg` / `--c-tag-text` | `#ebedee` / `#303b4b` | `#343e4d` / `#f1f3f5` | Tags and chips at rest |
+| `--c-photo-ph` | `#dde1e5` | `#343e4d` | Photo placeholder |
 
-Same in both themes: `--c-accent` `#8dc63f` (dots, underlines, active tag, footer band), `--c-on-accent` `#1a1a1a` (text on green, 8.6:1), `--c-promo` `#0b0b0b` (promo video, photo viewer).
+Same in both themes:
+
+| Token | Value | Use |
+|---|---|---|
+| `--c-slate`, `--c-slate-raised` | `#303b4b`, `#46505f` | Header, menu bar, Studio opening, journal band, footer; buttons on slate |
+| `--c-on-slate`, `--c-on-slate-2` | `#ffffff`, `#a7acb4` (5.0:1) | Text on slate; support text and links on slate |
+| `--c-accent` | `#f4511c` | Action orange for underlines, dots, rings, markers and drawings. Never under text: white on it is 3.5:1 |
+| `--c-accent-fill`, `--c-accent-hover` | `#d4410e` (white 4.6:1), `#bf3a0c` (5.5:1) | Orange that carries text: buttons, picked chips, card veils |
+| `--c-on-accent` | `#ffffff` | Text on the orange fill |
+| `--c-blue`, `--c-on-blue`, `--c-blue-copy` | `#1465ff`, `#ffffff` (4.8:1), `#d3dfff` (3.6:1, 24px text only) | The one electric-blue band: «Как нас найти» on Studio and Partners |
+| `--c-cool`, `--c-cool-ink` | `#ebedee`, `#303b4b` | Gallery cards on a slate band |
+| `--c-promo` | `#0b0b0b` | Promo video, photo viewer |
+
+The v0.1 names are aliases: `--c-green` and `--c-on-green` now give the orange fill and white.
 
 Over photos: `--scrim-top`, `--scrim-bottom` and `--on-photo-shadow`. A name on a photo always gets a dark fade and a halo, so it stays legible on bright images (Ewan, 2026-10-26).
+
+**Depth.** `--shadow-panel` (broad, for raised sheets and floating panels), `--shadow-card` (gallery cards), `--shadow-dialog` (the closing-call panel), `--shadow-nav` (header). **Corners.** `--radius` 6px (buttons, tags, chips), `--radius-control` 4px (text fields), `--radius-panel` 10px (photos, sheets), `--radius-dialog` 16px (floating panels, cookie notice), `--radius-card` 24px (gallery cards; 20px on phones).
 
 ## Themes
 
@@ -45,28 +61,32 @@ Order of decision:
 
 `src/lib/theme.ts` holds the logic. `applyTheme` fires the `idp:theme` window event so every switch stays in sync. A new dark value must be added in **two** places in `tokens.css`: the `[data-theme="dark"]` block and the `prefers-color-scheme` block.
 
-Always dark, via `.theme-dark`: Home, Promo and the photo viewer.
+Always dark, via `.theme-dark`: Home, Promo and the photo viewer. Slate bands (the Studio opening and journal) carry `.theme-dark` too, so the tokens inside them resolve to light text.
 
 ## Type
 
-Roboto throughout, as spec slide 1 asks, with body text at the spec's 10pt (13.333px). The fonts must be free and as in the spec (Ewan, 2026-11-11): Roboto is under the SIL Open Font License 1.1, which allows commercial use and serving it from our own site. Use no other typeface, and check the licence before adding one.
+Serif titles, sans explanations (Ewan, 2026-12-10). The fonts must be free (Ewan, 2026-11-11): both are under the SIL Open Font License 1.1, which allows commercial use and serving them from our own site. Check the licence before adding a typeface.
 
-- Self-hosted through `@fontsource-variable/roboto`, imported in `src/app/(frontend)/[locale]/layout.tsx`: no font CDN. The variable font holds every weight from 100 to 900 and italics, so any weight, and bold or italic in admin rich text, renders as drawn. The browser downloads only the alphabets and styles a page uses.
-- The stack is `--font-sans` in `tokens.css`; `--font` and `--font-serif` are the same stack, kept as names for headings. Component CSS uses these variables, never the name `Roboto`.
-- Chinese: Roboto has no CJK glyphs, so the visitor's system font takes over (PingFang, Microsoft YaHei, Noto Sans CJK and similar). Nothing is downloaded for it.
+- **Source Serif 4** (`--font-serif`) for promises, page and section titles, card titles, the header title and quotes, at 600 and 700. **Inter** (`--font-sans`, also `--font`) for everything else.
+- Self-hosted through `@fontsource-variable/source-serif-4` and `@fontsource-variable/inter`, imported in `src/app/(frontend)/[locale]/layout.tsx`: no font CDN. The variable fonts hold every weight and italics. The browser downloads only the alphabets and styles a page uses, about 55 KB of Cyrillic for a Russian page.
+- Component CSS uses the variables, never a font name. Headings without their own `font` get the serif from `globals.css`.
+- Generous leading and neutral tracking: never tighten the display leading or add visible negative tracking.
+- Chinese: neither font has CJK glyphs, so the visitor's system Song (serif) or sans font takes over. Nothing is downloaded for it.
 
 | Token | Desktop | Phone (≤767px) |
 |---|---|---|
-| `--t-display` | 300, 64/68 | 44/48 |
-| `--t-h1` | 300, 48/52 | 36/40 |
-| `--t-h2` | 400, 34/40 | 28/34 |
-| `--t-h3` | 600, 20/28 | same |
-| `--t-lead` | 400, 18/30 | same |
-| `--t-body` | 400, 13.333/22: the spec's 10pt | same |
-| `--t-small` | 400, 13/20 | same |
-| `--t-label` | 600, 12/16; caps, `.14em` tracking | same |
-| `--t-title` | 400, 22/28; header section title 0.1.2 | 18/24 |
-| `--t-quote` | italic 300, 26/34 | 21/28 |
+| `--t-display` | serif 600, 64/84 | 40/52 |
+| `--t-h1` | serif 600, 48/64 | 34/44 |
+| `--t-h2` | serif 700, 36/48 | 28/36 |
+| `--t-h3` | serif 700, 20/28 | same |
+| `--t-support` | sans 400, 24/30: one sentence under a title | 19/26 |
+| `--t-lead` | sans 400, 20/30 | 18/27 |
+| `--t-body` | sans 400, 16/24 | same |
+| `--t-small` | sans 400, 14/20 | same |
+| `--t-label` | sans 600, 12/16; caps, `.14em` tracking | same |
+| `--t-action` | sans 700, 16/22: buttons, footer headings | same |
+| `--t-title` | serif 600, 22/28; header section title 0.1.2 | 18/24 |
+| `--t-quote` | serif italic 400, 26/36 | 21/30 |
 
 Chinese (`:lang(zh)` in `globals.css`): no synthesised italics, no letter-spacing, strict line breaking. Long words wrap and hyphenate according to `<html lang>`.
 
@@ -97,30 +117,34 @@ Breakpoints: phone 360–767, tablet 768–1279, desktop 1280–1919, wide 1920+
 
 ## Shared components
 
-**Header 0.1** (`shell/Header.tsx`). Fixed, on `--c-surface`, hairline below; hidden on Home and Promo.
-- Logo 0.1.1: greyscale at rest, colour on hover. It links Home, as in the spec, and Home then opens without the promo video (Ewan, 2026-11-29; from 2026-11-11 to then it opened the site menu).
-- Section title 0.1.2: the page title, replaced on scroll by the nearest section above the header line that has `data-header-title`.
-- Then the icon buttons: call 0.1.3 (reveals phone 0.1.6), mail 0.1.4 (opens the email field 0.1.7 and consent 0.1.8–0.1.10, and becomes the send button), search 0.1.5 (opens the search form), theme, and last the site menu button. On phones the theme switch moves into the menu.
+**Header 0.1** (`shell/Header.tsx`). Fixed slate bar in both themes, with `--shadow-nav` instead of a hairline; hidden on Home and Promo.
+- Logo 0.1.1: a white round mark with the serif initials and an orange dot; greyscale at rest, colour on hover. It links Home, as in the spec, and Home then opens without the promo video (Ewan, 2026-11-29; from 2026-11-11 to then it opened the site menu).
+- Section title 0.1.2: the page title in the serif, replaced on scroll by the nearest section above the header line that has `data-header-title`.
+- Then the buttons, 44px squares with 6px corners on `--c-slate-raised`: call 0.1.3 (reveals phone 0.1.6), mail 0.1.4, the one orange button (opens the white email field 0.1.7 and the consent panel 0.1.8–0.1.10, and becomes the send button), search 0.1.5 (opens the search field and a white results sheet), theme, and last the site menu button. A pressed button turns white. On phones the theme switch moves into the menu.
 
-**Site menu** (`shell/SiteMenu.tsx`). Not in the spec; added 2026-10-25. Main sections in large type, the rest smaller, plus contacts, languages and theme. Lists: `menuMain` and `menuMore` in `lib/site.ts`. Pages 16/17 are deliberately left out: archive projects at first, product design under ID Lab since 2026-11-05, which the footer's ID Lab link 0.3.7 opens.
+**Site menu** (`shell/SiteMenu.tsx`). Not in the spec; added 2026-10-25. The same slate bar on top, main sections in large serif type, the rest smaller, plus contacts, languages and theme. Lists: `menuMain` and `menuMore` in `lib/site.ts`. Pages 16/17 are deliberately left out: archive projects at first, product design under ID Lab since 2026-11-05, which the footer's ID Lab link 0.3.7 opens.
 
-**Footer 0.3** (`shell/Footer.tsx`). Green band with `--c-on-accent` text; hover is an underline. Social row, link columns (`footerColumns`), sister brands, languages.
+**Footer 0.3** (`shell/Footer.tsx`). Slate band: social row in white bold, four link columns with white bold titles (from `footer.columns` in the dictionaries) over muted links, sister brands as raised-slate buttons, languages, copyright, version. A green band until 2026-12-10.
 
-**Text action** (`shared/TextAction.module.css`). Caps at 14px with `.08em` tracking. `--c-mid` at rest; on hover, text colour with a 2px green underline. Used by `BackButton` («Вернуться»), `EnquireButton` and `TagFilter` («Выбрать»). The timeline's «Подробнее» repeats the same style in its own CSS.
+**Actions** (`shared/TextAction.module.css`). `.action` is the orange button: `--c-accent-fill`, white bold 16px, 10px 16px padding, 6px corners, at least 44px high; never a pill, never oversized. `.quiet` is the secondary on the cool surface with slate text. `EnquireButton` and «Выбрать» are orange; «Вернуться» (`BackButton`) and «Сбросить» are quiet. Guide links inside text (`.textLink`, the timeline's «Подробнее», partner links) are orange text with an arrow, underlined on hover.
 
-**Timeline** (`shared/Timeline.tsx`). Horizontal, newest on the left, 16px dots, the selected dot filled green, a card below. Becomes a scrolling tab row on phones. Pages 11, 13 and 14 use a vertical variant in `pages/Entries.tsx`.
+**Timeline** (`shared/Timeline.tsx`). Horizontal, newest on the left, 16px dots, the selected dot filled orange, a raised sheet below (photo and text, 10px corners). Becomes a scrolling tab row on phones. Pages 11, 13 and 14 use a vertical variant in `pages/Entries.tsx`.
 
-**Tag chip** (`collection/TagFilter.tsx`). `--c-tag-bg` at rest, green when picked, green inset ring on hover.
+**Tag chip** (`collection/TagFilter.tsx`). 6px corners, `--c-tag-bg` at rest, orange fill with white text when picked, orange inset ring on hover.
 
-**Project card**. Photo with a green hover veil and the name; on touch screens the name sits on a dark fade instead. Hover scales the image to 1.03.
+**Project card**. Photo with 10px corners and an orange hover veil with the name in the serif; on touch screens the name sits on a dark fade instead. Hover scales the image to 1.03. Recommendations 5.11 are gallery cards with 24px corners and `--shadow-card`.
 
-**Photo viewer** (`project/Viewer.tsx`). Full-screen, always dark, with shopping hotspots 5.1.3. Custom-built. A photo whose file has «Показывать теги на сайте» gets a row of tag chips under it (44px, `--c-tag-bg` at rest, green on hover), and the photo gives up that height (`--tags-h`).
+**Closing call** (`shared/ClosingCall.tsx`), 3.6, 5.10 and 7.3. A white 440px panel with 16px corners: a serif heading and one line (`closing` in the dictionaries) above the full-width orange enquiry button. It sits on the cool surface with a fine dotted texture (a 12px tile). Original geometric characters gather at the lower corners: an orange sphere, a faceted gem, grey blocks with faces, drawn hands, dashed paths and hatched circles, in SVG with a little grain. They stay behind and outside the panel, and on phones they move below it. Person 4.4 and Partners 6.6 keep a plain centred orange button (`.ctaRow`).
+
+**Bands.** Slate (`--c-slate` with `.theme-dark`): the Studio opening 3.1, a centred serif promise with its support line; the journal 3.4, a gallery of cool-grey cards with 24px corners clipped at the right. Electric blue, at most one per page: «Как нас найти» 3.5 and 6.5, a narrow text column on the left and the map as a raised sheet on the right meeting the band's lower edge.
+
+**Photo viewer** (`project/Viewer.tsx`). Full-screen, always dark, with shopping hotspots 5.1.3 (orange on hover). Custom-built. A photo whose file has «Показывать теги на сайте» gets a row of tag chips under it (44px, `--c-tag-bg` at rest), and the photo gives up that height (`--tags-h`).
 
 **Photo crops**. A photo that covers a box (`object-fit: cover`) is placed at its focal point, set in the admin (`object-position`, `lib/crops.ts`); untouched photos stay centred. Never fix a crop in CSS for one photo: move its focal point.
 
 **Enquiry CTA** (`shared/EnquireButton.tsx`). Calls `openEnquiry()`, which opens the header's enquiry form with a context label and entity, so every lead records where it came from.
 
-**Icon buttons**: 48px circles with a 1.5px outline. **Focus**: 2px `--c-accent-text` outline, 3px offset.
+**Icon buttons**: in the header and menu, 44px squares with 6px corners; over photos (viewer, promo), 48px circles with a 1.5px outline. **Text fields**: white, 4px corners, a 1px inset `--c-field` edge, an orange 2px edge on focus. **Focus**: 2px `--c-accent-text` outline, 3px offset.
 
 ## Pages
 
@@ -128,9 +152,9 @@ Numbers are the spec's page roles, keyed in `src/lib/routes.ts`. Russian address
 
 | # | Address | Page | Design notes |
 |---|---|---|---|
-| 1 | `/` | Home | Two 50/50 full-screen sliders (left public, right residential) with a floating logo. Pointing expands a half and pauses. Phones stack them. Always dark, no header or footer. |
+| 1 | `/` | Home | Two 50/50 full-screen sliders (left public, right residential) with a floating round logo; orange progress bars. Pointing expands a half and pauses. Phones stack them. Always dark, no header or footer. |
 | 2 | `/promo` | Promo video | Full-screen, always dark. Also opens the site: over Home once per browser session, when the visit begins at Home, never when Home is reached from another page. Not in the menu. Its end, Close, Escape or a click on it show Home; stopped, a click starts it. Until it starts: its first frame, or an image or GIF chosen for that video in Studio → Promo video. Each showing brings the next video in that list; a screen taller than wide plays a video's vertical version, and each language may have its own video. |
-| 3 | `/studio` | Studio and team | Mission, team strip with an open card, history timeline, journal covers, map and address, partner tiles. |
+| 3 | `/studio` | Studio and team | Slate opening (mission), team strip with an open card, history timeline, slate journal gallery, blue map band, closing call, partner tiles. |
 | 4 | `/team/[slug]` | Person | Wide photo, role, name, quote, interests, achievements, projects, "ask me". Bare `/team` is still a stand-in. |
 | 5, 8, 16 | `/projects/{residential,public}/[slug]`, `/id-lab/[slug]` | Project | Shared template: strip and viewer, author, tags, concept/preview/process stages, sharing and short link, achievements, CTAs, recommendations. Price CTA 5.7-b appears on public projects only (page 8). |
 | 7, 9, 17 | `/projects/{residential,public}`, `/id-lab` | All projects of a kind; 17 is ID Lab, the product design projects (archive in the spec) | Tag filter (up to 5, applied by «Выбрать», kept in `?tags=a,b`) above a card grid. |
@@ -146,8 +170,9 @@ Page frame: `SiteChrome` adds header, `main` and footer everywhere except Home a
 | Spec | As built | Decided |
 |---|---|---|
 | Header height from logo (15%) | Slim `--header-h` | Tokens v0.2 |
-| `#6d6d6d`, `#d2d2d2` as literal colours | Their heirs `--c-muted`, `--c-line`, per theme | Tokens v1.0 |
-| Grey text on green footer | Graphite (spec colour is 2.5:1) | Confirmed in `Footer.module.css` |
+| Roboto, `#6d6d6d`, `#d2d2d2`, green `#8dc63f` | Source Serif 4 and Inter; slate, white, cool grey and orange | Ewan, 2026-12-10 |
+| Body text at 10pt | 16px | Ewan, 2026-12-10 |
+| Green footer | Slate footer with column titles | Ewan, 2026-12-10 |
 | One dark theme | Light and dark with a switch | Ewan, 2026-10-22 |
 | Home logo 1.1 opens promo | Opens Studio/Team; video plays by itself when a visit begins at Home | Ewan, 2026-10-25; 2026-11-29 |
 | Both sliders labelled "public interiors" | Left public, right residential | `lib/homeSlides.ts` |
@@ -160,7 +185,7 @@ The full list is under "Content and scope decisions" in the README.
 
 ## Accessibility baseline
 
-- Text meets at least 4.5:1, using the tokens above.
+- Text meets at least 4.5:1, using the tokens above. That is why text sits on `--c-accent-fill`, not on the brighter `--c-accent`, and why `--c-blue-copy` is for 24px text only.
 - Tap targets at least 44px. Hover-only content has a touch fallback.
 - Visible `:focus-visible` on everything interactive. Icon-only controls have `aria-label`.
 - Photo `alt` is optional in the admin and falls back to the project's name through `altOr` (Ewan, 2026-10-25).
@@ -169,9 +194,9 @@ The full list is under "Content and scope decisions" in the README.
 
 Worth fixing when you touch these files; do not copy them.
 
-- Many components still use the v0.1 aliases (`--c-ground`, `--c-light`, `--c-mid`, `--c-green`, `--c-soft`).
-- 63 CSS `font:` declarations are hard-coded against 44 using `--t-*`.
+- Many components still use the v0.1 aliases (`--c-ground`, `--c-light`, `--c-mid`, `--c-green`, `--c-soft`, `--c-hairline`).
+- Many CSS `font:` declarations are hard-coded rather than using `--t-*`.
 - Some breakpoints are off-scale: `1023px`, `1024px` and `768px` in places.
-- A few raw hex values remain in component CSS, mostly `#f5f2ec` on always-dark surfaces and over photos.
-- `.content` is commented as "80% wide" in `globals.css`, but `--content-w` is about 88%.
+- A few raw colours remain: dark placeholder drawings in `HomeSliders.tsx` and `Author.tsx`, translucent blacks over photos.
 - `Rise` hard-codes its 64px and 0.6s rather than reading tokens; `--d-rise` is 800ms.
+- The admin (`src/app/(payload)/custom.css`) keeps Payload's own look.

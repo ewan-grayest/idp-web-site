@@ -1,22 +1,25 @@
-/* ID Project · Roboto and neutral studio palette; spec slide 1. */
+/* ID Project · editorial studio palette: slate, white and cool paper grey, small orange actions (Ewan, 2026-12-10). */
 :root {
-  /* Spec slide 1: Roboto throughout, body 10pt (Ewan, 2026-11-11: free fonts, as in the spec).
-   * "Roboto Variable" is the self-hosted file (layout.tsx, SIL OFL 1.1); a locally installed Roboto
-   * shows before it loads. Chinese: Roboto has no CJK glyphs, so the visitor's system font takes over. */
-  --font-sans: "Roboto Variable", Roboto, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
-  --font-serif: var(--font-sans);
+  /* Serif titles over sans explanations (Ewan, 2026-12-10; Roboto until then). Both are self-hosted (layout.tsx) and
+   * free under the SIL Open Font License 1.1: Source Serif 4 for promises and titles, Inter for everything else.
+   * Chinese: neither has CJK glyphs, so the visitor's system Song (serif) or sans font takes over. */
+  --font-sans: "Inter Variable", Inter, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, "Songti SC", "STSong", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
   --font: var(--font-sans);
 
-  --t-display: 300 64px/68px var(--font-serif);
-  --t-h1: 300 48px/52px var(--font-serif);
-  --t-h2: 400 34px/40px var(--font-serif);
-  --t-h3: 600 20px/28px var(--font-sans);
-  --t-body: 400 13.333px/22px var(--font-sans);  /* spec "10pt" */
-  --t-lead: 400 18px/30px var(--font-sans);
-  --t-small: 400 13px/20px var(--font-sans);
-  --t-label: 600 12px/16px var(--font-sans);   /* caps, letter-spacing .14em */
-  --t-title: 400 22px/28px var(--font-serif);  /* header section title 0.1.2 */
-  --t-quote: italic 300 26px/34px var(--font-serif);
+  /* Generous leading and neutral tracking: the serif keeps its open cadence */
+  --t-display: 600 64px/84px var(--font-serif);   /* opening promise */
+  --t-h1: 600 48px/64px var(--font-serif);        /* page titles */
+  --t-h2: 700 36px/48px var(--font-serif);        /* section titles */
+  --t-h3: 700 20px/28px var(--font-serif);        /* card titles */
+  --t-support: 400 24px/30px var(--font-sans);    /* one centred sentence under a title */
+  --t-lead: 400 20px/30px var(--font-sans);
+  --t-body: 400 16px/24px var(--font-sans);
+  --t-small: 400 14px/20px var(--font-sans);
+  --t-label: 600 12px/16px var(--font-sans);      /* caps, letter-spacing .14em */
+  --t-action: 700 16px/22px var(--font-sans);     /* buttons, navigation */
+  --t-title: 600 22px/28px var(--font-serif);     /* header section title 0.1.2 */
+  --t-quote: italic 400 26px/36px var(--font-serif);
 
   /* Spacing: 8px base */
   --s-1: 4px; --s-2: 8px; --s-3: 16px; --s-4: 24px; --s-5: 32px;
@@ -29,7 +32,19 @@
   --gutter: 24px;
   --photo-gap: 6px;
   --header-h: 84px;            /* v0.2 slim header (replaces spec's 15% height) */
-  --radius: 2px;
+
+  /* Corners: compact actions, near-square controls, soft sheets, round gallery cards */
+  --radius: 6px;               /* buttons, tags, chips */
+  --radius-control: 4px;       /* text fields, check boxes, form buttons */
+  --radius-panel: 10px;        /* photos and raised sheets of work */
+  --radius-dialog: 16px;       /* floating forms and notices */
+  --radius-card: 24px;         /* gallery cards */
+
+  /* Depth */
+  --shadow-panel: 0 16px 56px 4px rgba(0, 0, 0, 0.16), 0 2px 10px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 5px 10px rgba(0, 0, 0, 0.1);
+  --shadow-dialog: 0 12px 28px rgba(27, 37, 54, 0.08), 0 8px 8px -2px rgba(27, 37, 54, 0.03), 0 3px 3px -1.5px rgba(27, 37, 54, 0.04);
+  --shadow-nav: 0 1.3px 8.3px rgba(0, 0, 0, 0.19);
 
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -40,8 +55,19 @@
   --d-rise: 800ms;
 
   /* Fixed across themes */
-  --c-accent: #8dc63f;         /* spec green: dots, underlines, active tag, footer band */
-  --c-on-accent: #1a1a1a;      /* text on green (8.6:1) */
+  --c-slate: #303b4b;          /* header, opening and closing bands, footer */
+  --c-slate-raised: #46505f;   /* secondary buttons on slate */
+  --c-on-slate: #ffffff;       /* 11.3:1 */
+  --c-on-slate-2: #a7acb4;     /* support text and links on slate, 5.0:1 */
+  --c-accent: #f4511c;         /* action orange: underlines, dots, markers and shapes, never under text */
+  --c-accent-fill: #d4410e;    /* orange that carries text: buttons, picked chips, veils (white 4.6:1) */
+  --c-accent-hover: #bf3a0c;   /* pressed / hovered fill (white 5.5:1) */
+  --c-on-accent: #ffffff;      /* text on --c-accent-fill */
+  --c-blue: #1465ff;           /* one electric-blue band per page at most (white 4.8:1) */
+  --c-on-blue: #ffffff;
+  --c-blue-copy: #d3dfff;      /* large support text on blue only (18px+ bold or 24px, 3.6:1) */
+  --c-cool: #ebedee;           /* gallery cards on a slate band, in both themes */
+  --c-cool-ink: #303b4b;       /* text on --c-cool, 9.7:1 */
   --c-promo: #0b0b0b;          /* Promo video and photo viewer */
 
   /* Text over photos: a dark fade behind it and a tight halo around the letters,
@@ -51,61 +77,64 @@
   --on-photo-shadow: 0 0 1px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.6), 0 2px 20px rgba(0, 0, 0, 0.55);
 }
 
-/* LIGHT (default when the system has no preference) */
+/* LIGHT (default when the system has no preference): white paper, cool grey work surface, slate ink */
 :root, :root[data-theme="light"], .theme-light {
   color-scheme: light;
-  --c-bg: #f7f7f7;             /* paper */
-  --c-surface: #ededed;        /* linen: cards, header on scroll, forms */
-  --c-raised: #e4e4e4;         /* search panel, menus */
-  --c-line: #d2d2d2;           /* hairlines, timeline track (heir of spec #d2d2d2) */
-  --c-text: #252525;           /* ink, 15.6:1 */
-  --c-text-2: #4a4a4a;         /* secondary body, 8.4:1 */
-  --c-muted: #6d6d6d;          /* captions, meta (heir of spec #6d6d6d), 4.8:1 */
-  --c-accent-text: #46701a;    /* green when it must be text, 5.2:1 */
-  --c-tag-bg: #ededed;
-  --c-tag-text: #252525;
-  --c-photo-ph: #d2d2d2;       /* photo placeholder */
-  --c-action: #6d6d6d;         /* secondary text actions at rest (old --c-mid) */
-  --sec-shadow: 0 -16px 32px rgba(28, 27, 25, 0.06);
+  --c-bg: #ffffff;             /* paper */
+  --c-surface: #ebedee;        /* cool work surface: cards, stage text, forms */
+  --c-raised: #f3f4f5;         /* search panel, menus, photo backing */
+  --c-line: #d5d9de;           /* hairlines, timeline track */
+  --c-field: #bbbec3;          /* 1px inset edge of text fields */
+  --c-text: #303b4b;           /* slate ink, 11.3:1 */
+  --c-text-2: #5d6673;         /* explanatory paragraphs, 5.8:1 (4.9:1 on surface) */
+  --c-muted: #646b76;          /* captions, meta, 5.4:1 (4.6:1 on surface) */
+  --c-accent-text: #c2390a;    /* orange when it must be text, 5.4:1 (4.6:1 on surface) */
+  --c-tag-bg: #ebedee;
+  --c-tag-text: #303b4b;
+  --c-photo-ph: #dde1e5;       /* photo placeholder */
+  --c-action: #5f6672;         /* secondary text actions at rest, 5.8:1 */
+  --sec-shadow: 0 -16px 32px rgba(27, 37, 54, 0.06);
 }
 
-/* DARK */
+/* DARK: the slate of the header and footer, deepened for the page */
 :root[data-theme="dark"], .theme-dark {
   color-scheme: dark;
-  --c-bg: #161616;             /* warm graphite */
-  --c-surface: #202020;
-  --c-raised: #292929;
-  --c-line: #3b3b3b;
-  --c-text: #d2d2d2;           /* 14.9:1 */
-  --c-text-2: #bdbdbd;         /* 9.6:1 */
-  --c-muted: #a0a0a0;          /* 6.6:1 */
-  --c-accent-text: #8dc63f;    /* 9.4:1 on dark */
-  --c-tag-bg: #2a2a2a;
-  --c-tag-text: #d2d2d2;
-  --c-photo-ph: #2c2c2c;
-  --c-action: #a0a0a0;         /* 5.0:1 */
-  --sec-shadow: 0 -28px 40px rgba(0, 0, 0, 0.45);
+  --c-bg: #222a36;
+  --c-surface: #2a3341;
+  --c-raised: #343e4d;
+  --c-line: #414b5a;
+  --c-field: #5b6574;
+  --c-text: #f1f3f5;           /* 13.0:1 */
+  --c-text-2: #c5cad1;         /* 7.7:1 on surface */
+  --c-muted: #a7acb4;          /* 4.7:1 on raised */
+  --c-accent-text: #ff8a5c;    /* 4.7:1 on raised, 4.9:1 on slate */
+  --c-tag-bg: #343e4d;
+  --c-tag-text: #f1f3f5;
+  --c-photo-ph: #343e4d;
+  --c-action: #a7acb4;
+  --sec-shadow: 0 -28px 40px rgba(0, 0, 0, 0.35);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --c-bg: #161616; --c-surface: #202020; --c-raised: #292929; --c-line: #3b3b3b;
-    --c-text: #d2d2d2; --c-text-2: #bdbdbd; --c-muted: #a0a0a0; --c-accent-text: #8dc63f;
-    --c-tag-bg: #2a2a2a; --c-tag-text: #d2d2d2; --c-photo-ph: #2c2c2c; --c-action: #a0a0a0;
-    --sec-shadow: 0 -28px 40px rgba(0, 0, 0, 0.45);
+    --c-bg: #222a36; --c-surface: #2a3341; --c-raised: #343e4d; --c-line: #414b5a; --c-field: #5b6574;
+    --c-text: #f1f3f5; --c-text-2: #c5cad1; --c-muted: #a7acb4; --c-accent-text: #ff8a5c;
+    --c-tag-bg: #343e4d; --c-tag-text: #f1f3f5; --c-photo-ph: #343e4d; --c-action: #a7acb4;
+    --sec-shadow: 0 -28px 40px rgba(0, 0, 0, 0.35);
   }
 }
 
 /* v0.1 names kept as aliases so existing components keep working while they move to the new names.
-   Declared on the theme classes too, so .theme-dark areas resolve them to dark values. */
+   Declared on the theme classes too, so .theme-dark areas resolve them to dark values.
+   --c-green and --c-on-green now point at the orange that carries text. */
 :root, .theme-light, .theme-dark {
   --c-ground: var(--c-bg);
   --c-hairline: var(--c-line);
   --c-light: var(--c-text);
   --c-mid: var(--c-action);
   --c-on-green: var(--c-on-accent);
-  --c-green: var(--c-accent);
+  --c-green: var(--c-accent-fill);
   --c-soft: var(--c-text-2);
 }
 
@@ -118,11 +147,14 @@
     --content-w: calc(100% - 32px);
     --header-h: 64px;
     --section-gap: var(--s-8);
-    --t-display: 300 44px/48px var(--font-serif);
-    --t-h1: 300 36px/40px var(--font-serif);
-    --t-h2: 400 28px/34px var(--font-serif);
-    --t-title: 400 18px/24px var(--font-serif);
-    --t-quote: italic 300 21px/28px var(--font-serif);
+    --radius-card: 20px;
+    --t-display: 600 40px/52px var(--font-serif);
+    --t-h1: 600 34px/44px var(--font-serif);
+    --t-h2: 700 28px/36px var(--font-serif);
+    --t-support: 400 19px/26px var(--font-sans);
+    --t-lead: 400 18px/27px var(--font-sans);
+    --t-title: 600 18px/24px var(--font-serif);
+    --t-quote: italic 400 21px/30px var(--font-serif);
   }
 }
 

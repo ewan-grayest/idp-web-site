@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
 
-// --c-bg and --c-text from src/styles/tokens.css: the neutral palette since v0.1.1
-const DARK_BG = 'rgb(22, 22, 22)' // #161616
-const LIGHT_BG = 'rgb(247, 247, 247)' // #f7f7f7
-const DARK_TEXT = '#d2d2d2'
+// --c-bg and --c-text from src/styles/tokens.css: the slate and white palette since 2026-12-10
+const DARK_BG = 'rgb(34, 42, 54)' // #222a36
+const LIGHT_BG = 'rgb(255, 255, 255)' // #ffffff
+const DARK_TEXT = '#f1f3f5'
 
 const bg = (page: import('@playwright/test').Page) =>
   page.evaluate(() => getComputedStyle(document.body).backgroundColor)

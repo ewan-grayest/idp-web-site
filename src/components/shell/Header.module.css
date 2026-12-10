@@ -1,147 +1,159 @@
+/* 0.1: the slate navigation bar, in both themes, with a soft shadow instead of a hairline */
 .header {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 50;
   height: var(--header-h);
-  background: var(--c-surface);
-  border-bottom: 1px solid var(--c-hairline);
+  background: var(--c-slate);
+  color: var(--c-on-slate);
+  box-shadow: var(--shadow-nav);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--s-3);
-  padding: 0 2.5%;
+  padding: 0 24px;
 }
+.header a:hover { color: var(--c-on-slate); }
 
 .left, .right { display: flex; align-items: center; gap: var(--s-3); min-width: 0; }
 .left { gap: var(--s-4); flex: 1; }
 
-/* 0.1.1 logo placeholder: grey at rest, colour on hover; a link Home */
+/* 0.1.1 logo placeholder: a round mark with the serif initials and an orange dot; grey at rest, colour on hover */
 .logo {
   flex: none;
   border: 0;
   padding: 0;
   cursor: pointer;
   position: relative;
-  width: calc(var(--header-h) * 0.53);
-  height: calc(var(--header-h) * 0.53);
-  min-width: 44px;
-  min-height: 44px;
-  background: var(--c-light);
-  color: var(--c-ground);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--c-on-slate);
+  color: var(--c-slate);
   display: flex;
   align-items: center;
   justify-content: center;
-  font: 700 24px var(--font);
+  font: 700 18px/1 var(--font-serif);
+  letter-spacing: 0.01em;
   filter: grayscale(1);
   transition: filter 0.3s;
 }
 .logo::after {
   content: '';
   position: absolute;
-  inset: auto 0 0 0;
-  height: 6px;
-  background: var(--c-green);
+  right: 1px;
+  bottom: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  box-shadow: 0 0 0 2px var(--c-slate);
 }
-.logo:hover { filter: none; color: var(--c-ground); }
+.header .logo:hover { filter: none; color: var(--c-slate); }
 
 .titleWrap { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.rule { width: 1.5px; height: 32px; background: var(--c-mid); flex: none; }
+.rule { width: 1px; height: 28px; background: var(--c-on-slate-2); opacity: 0.6; flex: none; }
 .title {
   margin: 0;
   font: var(--t-title);
-  color: var(--c-light);
+  color: var(--c-on-slate);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+/* Icon buttons: compact raised-slate squares with 6px corners; the enquiry (mail) is the orange action */
 .iconBtn {
   flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1.5px solid var(--c-light);
-  background: transparent;
-  color: var(--c-light);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  border: 0;
+  background: var(--c-slate-raised);
+  color: var(--c-on-slate);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: color var(--d-hover), border-color var(--d-hover);
+  transition: color var(--d-hover), background-color var(--d-hover);
 }
-.iconBtn:hover,
-.iconBtn[aria-pressed='true'] { color: var(--c-accent-text); border-color: var(--c-green); }
+.iconBtn:hover { background: color-mix(in srgb, var(--c-slate-raised) 78%, var(--c-on-slate)); }
+.iconBtn[aria-pressed='true'] { background: var(--c-on-slate); color: var(--c-slate); }
 .iconBtn:disabled { opacity: 0.6; cursor: progress; }
+.mailBtn, .mailBtn[aria-pressed='true'] { background: var(--c-accent-fill); color: var(--c-on-accent); }
+.mailBtn:hover { background: var(--c-accent-hover); }
 
 .phone {
-  color: var(--c-mid);
-  font: 400 20px/28px var(--font);
-  letter-spacing: 0.02em;
+  color: var(--c-on-slate-2);
+  font: 600 18px/26px var(--font);
+  letter-spacing: 0.01em;
   border-bottom: 2px solid transparent;
   transition: color var(--d-hover), border-color var(--d-hover);
   white-space: nowrap;
 }
-.phone:hover { color: var(--c-light); border-bottom-color: var(--c-green); }
+.header .phone:hover { color: var(--c-on-slate); border-bottom-color: var(--c-accent); }
 
+/* Text fields: white, 4px corners, a thin inset edge */
 .input {
-  height: 48px;
-  background: var(--c-raised);
-  border: 1.5px solid var(--c-green);
-  color: var(--c-light);
-  padding: 0 16px;
+  height: 44px;
+  background: var(--c-on-slate);
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--c-field);
+  color: var(--c-slate);
+  padding: 0 14px;
   font: 400 16px var(--font);
   outline: none;
-  border-radius: 0;
+  border-radius: var(--radius-control);
 }
+.input:focus-visible { box-shadow: inset 0 0 0 2px var(--c-accent); }
 
-/* 0.1.7 + 0.1.4: a rounded field with the send button inside, in the mail button's place */
+/* 0.1.7 + 0.1.4: a white field with the orange send button inside, in the mail button's place */
 .mailBar { display: flex; align-items: center; flex: none; }
 .mailBar[data-open] {
-  height: 48px;
-  padding: 0 3px 0 0;
-  border: 1.5px solid var(--c-green);
-  border-radius: 24px;
-  background: var(--c-raised);
+  height: 44px;
+  padding: 0 2px 0 0;
+  border-radius: var(--radius);
+  background: var(--c-on-slate);
 }
 .mailInput {
   width: 300px;
   height: 100%;
   border: 0;
   background: transparent;
-  color: var(--c-light);
-  padding: 0 12px 0 22px;
+  color: var(--c-slate);
+  padding: 0 12px 0 14px;
   font: 400 16px var(--font);
   outline: none;
 }
-.mailInput::placeholder { color: var(--c-muted); }
+.mailInput::placeholder { color: var(--c-action); }
 .mailField { display: flex; align-self: stretch; }
-.mailBar[data-open] .mailBtn { width: 40px; height: 40px; border: 0; background: var(--c-green); color: var(--c-on-green); }
-.mailBar[data-open] .mailBtn:hover { filter: brightness(1.06); color: var(--c-on-green); }
+.mailBar[data-open] .mailBtn { width: 40px; height: 40px; border-radius: var(--radius-control); }
 .searchField { flex: 1; max-width: 640px; }
 .searchField .input { width: 100%; font-size: 18px; }
 
-/* 0.1.8–0.1.10 consent strip under the header */
+/* 0.1.8–0.1.10 consent: a floating white panel under the header */
 .consent {
   position: absolute;
   top: 100%;
-  right: 2.5%;
-  width: min(480px, 100%);
-  border-radius: 0 0 16px 16px;
-  background: var(--c-green);
-  color: var(--c-on-green);
-  padding: 14px 2.5%;
+  right: 24px;
+  width: min(440px, 100%);
+  border-radius: 0 0 var(--radius-dialog) var(--radius-dialog);
+  background: var(--c-bg);
+  color: var(--c-text);
+  box-shadow: var(--shadow-panel);
+  padding: 20px 24px 22px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
-.consentLabel { display: flex; align-items: center; gap: 12px; font: 400 14px/20px var(--font); cursor: pointer; }
-.consentLabel input { width: 20px; height: 20px; margin: 0; accent-color: var(--c-on-green); flex: none; }
-.consentTerms { align-self: flex-start; margin-left: 32px; font: 500 13px/20px var(--font); }
-.consentTerms a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.consentTerms a:hover { color: inherit; opacity: 0.75; }
-.note { margin: 0; font: 500 14px/20px var(--font); }
+.consentLabel { display: flex; align-items: center; gap: 12px; font: 500 14px/20px var(--font); cursor: pointer; }
+.consentLabel input { width: 20px; height: 20px; margin: 0; accent-color: var(--c-accent-fill); flex: none; }
+.consentTerms { align-self: flex-start; margin-left: 32px; font: 500 13px/20px var(--font); color: var(--c-muted); }
+.consentTerms a { color: var(--c-accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.header .consentTerms a:hover { color: var(--c-text); }
+.note { margin: 0; font: 600 14px/20px var(--font); color: var(--c-text); }
 
-/* 0.1.12 results panel */
+/* 0.1.12 results panel: a white sheet under the header */
 .results {
   position: absolute;
   top: 100%;
@@ -149,7 +161,9 @@
   right: 0;
   max-height: 70vh;
   overflow-y: auto;
-  background: var(--c-raised);
+  background: var(--c-bg);
+  color: var(--c-text);
+  box-shadow: var(--shadow-panel);
   padding: 40px 10%;
   display: flex;
   flex-direction: column;
@@ -157,9 +171,7 @@
 }
 .resultsHead {
   margin: 0 0 12px;
-  font: 500 13px var(--font);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: var(--t-small);
   color: var(--c-muted);
 }
 .hit {
@@ -168,34 +180,34 @@
   flex-direction: column;
   gap: 6px;
   padding: 18px 0;
-  border-bottom: 2px solid var(--c-green);
+  border-bottom: 1px solid var(--c-line);
 }
-.hitTitle { font: var(--t-h3); font-family: var(--font-serif); font-size: 24px; color: var(--c-light); transition: color var(--d-hover); }
+.hitTitle { font: var(--t-h3); font-size: 24px; line-height: 32px; color: var(--c-text); transition: color var(--d-hover); }
+.header .hit:hover { color: var(--c-text); }
 .hit:hover .hitTitle { color: var(--c-accent-text); }
-.hitText { font: 400 15px/22px var(--font); color: var(--c-soft); }
+.hitText { font: var(--t-small); color: var(--c-text-2); }
 
 @media (max-width: 767px) {
   .header { padding: 0 16px; gap: 8px; }
   .left { gap: 12px; }
-  .right { gap: 8px; }
+  .right { gap: 6px; }
   .rule { height: 20px; }
-  .iconBtn { width: 44px; height: 44px; }
-  .logo { font-size: 18px; }
-  .logo::after { height: 4px; }
+  .logo { width: 40px; height: 40px; font-size: 16px; }
+  .logo::after { width: 10px; height: 10px; right: 0; bottom: 0; }
   /* Phone number and e-mail move under the header on small screens; the send button stays in the header */
   .phone, .mailField {
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
-    background: var(--c-surface);
+    background: var(--c-slate);
     padding: 12px 16px;
-    border-bottom: 1px solid var(--c-hairline);
+    box-shadow: var(--shadow-nav);
   }
-  .mailBar[data-open] { height: auto; padding: 0; border: 0; background: none; }
-  .mailBar[data-open] .mailBtn { width: 44px; height: 44px; }
-  .mailInput { width: 100%; height: 48px; border: 1.5px solid var(--c-green); border-radius: 24px; background: var(--c-raised); padding: 0 20px; }
-  .consent { top: calc(100% + 73px); right: 0; width: 100%; padding: 14px 16px; border-radius: 0; }
+  .mailBar[data-open] { height: auto; padding: 0; border-radius: 0; background: none; }
+  .mailBar[data-open] .mailBtn { width: 44px; height: 44px; border-radius: var(--radius); }
+  .mailInput { width: 100%; height: 48px; border-radius: var(--radius-control); background: var(--c-on-slate); padding: 0 14px; }
+  .consent { top: calc(100% + 72px); right: 0; width: 100%; padding: 16px; border-radius: 0 0 var(--radius-dialog) var(--radius-dialog); }
   .results { padding: 24px 16px; }
   /* No room for more than four buttons on phones: the theme switch is in the menu */
   .themeBtn { display: none; }

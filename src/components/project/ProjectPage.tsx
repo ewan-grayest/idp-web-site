@@ -8,6 +8,7 @@ import { Share } from '@/components/project/Share'
 import { Stage } from '@/components/project/Stage'
 import { Strip } from '@/components/project/Strip'
 import styles from '@/components/project/Project.module.css'
+import { ClosingCall } from '@/components/shared/ClosingCall'
 import { EnquireButton } from '@/components/shared/EnquireButton'
 import { Rise } from '@/components/shared/Rise'
 import { SocialFeed } from '@/components/shared/SocialFeed'
@@ -131,9 +132,9 @@ export async function ProjectPage({ kind, slug }: { kind: ProjectKind; slug: str
 
         {settings.reviewsEnabled !== false && <Reviews project={project.id} title={title} url={url} items={reviews} limit={settings.limits.latestReviews} defaultNetwork={settings.defaultNetwork ?? 'vk'} vkAppId={settings.vkEnabled === true ? settings.vkAppId : null} />}
 
-        <section className={`${styles.sec} ${styles.ctaRow}`} data-spec="5.10">
+        <ClosingCall title={t.closing.title} note={t.closing.note} spec="5.10">
           <EnquireButton label={t.project.learnMore} spec="5.10.1" context={t.project.learnMoreContext(title)} entity={entity} />
-        </section>
+        </ClosingCall>
 
         {recs.length > 0 && <Recommendations items={recs} />}
         <SocialFeed scope="project" entity={project.id} hashtag={project.socialHashtag} spec="5.12" />

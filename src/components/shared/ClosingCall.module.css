@@ -1,0 +1,75 @@
+/* Closing call 3.6 / 5.10: textured cool-grey stage, a calm white panel, geometric characters at the lower corners */
+.stage {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  padding: 96px 24px 156px;
+  background-color: var(--c-surface);
+  /* A very fine dotted paper grain, about a 12px tile */
+  background-image: radial-gradient(color-mix(in srgb, var(--c-text) 9%, transparent) 0.7px, transparent 1px);
+  background-size: 12px 12px;
+  box-shadow: var(--sec-shadow);
+}
+
+.panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: var(--radius-dialog);
+  background: var(--c-bg);
+  color: var(--c-text);
+  box-shadow: var(--shadow-dialog), 0 0 0 1px color-mix(in srgb, var(--c-line) 60%, transparent);
+  text-align: center;
+}
+.title { margin: 0; font: 700 24px/32px var(--font-serif); color: var(--c-text); }
+.note { margin: 0 0 8px; font: var(--t-body); color: var(--c-text-2); hyphens: manual; }
+.panel > button { width: 100%; }
+
+/* The drawings: fixed colours from the palette, strokes in the page's ink so they read in both themes */
+.art { position: absolute; bottom: 0; width: min(400px, 30vw); height: auto; pointer-events: none; }
+.left { left: max(0px, calc(50% - 640px)); }
+.right { right: max(0px, calc(50% - 640px)); }
+
+.stopLight { stop-color: color-mix(in srgb, var(--c-accent) 62%, white); }
+.stopOrange { stop-color: var(--c-accent); }
+.stopDeep { stop-color: color-mix(in srgb, var(--c-accent) 58%, var(--c-slate)); }
+.stopGreyLight { stop-color: color-mix(in srgb, var(--c-slate) 22%, white); }
+.stopGrey { stop-color: color-mix(in srgb, var(--c-slate) 38%, white); }
+.stopGreyDark { stop-color: color-mix(in srgb, var(--c-slate) 58%, white); }
+
+.orange { fill: var(--c-accent); }
+.orangeLight { fill: color-mix(in srgb, var(--c-accent) 72%, white); }
+.orangeDark { fill: var(--c-accent-hover); }
+.greyTop { fill: color-mix(in srgb, var(--c-slate) 18%, white); }
+.greyFront { fill: color-mix(in srgb, var(--c-slate) 34%, white); }
+.greySide { fill: color-mix(in srgb, var(--c-slate) 56%, white); }
+.ink { fill: var(--c-text); }
+.dot { fill: var(--c-accent); }
+.grain { fill: white; opacity: 0.32; mix-blend-mode: multiply; }
+
+.face circle { fill: var(--c-slate); }
+.face path { fill: none; stroke: var(--c-slate); stroke-width: 3; stroke-linecap: round; }
+.hand { fill: none; stroke: var(--c-text); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.dash { fill: none; stroke: var(--c-text); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 9; opacity: 0.55; }
+.scribble { fill: none; stroke: var(--c-text); stroke-width: 2; stroke-linecap: round; opacity: 0.7; }
+.hatch { fill: url(#cc-hatch); stroke: var(--c-text); stroke-width: 1.5; opacity: 0.75; }
+.hatchLine { stroke: var(--c-text); stroke-width: 1.4; }
+
+@media (max-width: 1279px) {
+  .art { width: 32vw; }
+}
+
+/* Phones: the characters move below the panel, to the outer lower corners */
+@media (max-width: 767px) {
+  .stage { padding: 48px 16px calc(34vw + 24px); }
+  .panel { padding: 24px 20px; }
+  .art { width: 48vw; }
+  .left { left: -4vw; }
+  .right { right: -4vw; }
+}

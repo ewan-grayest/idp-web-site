@@ -5,27 +5,30 @@
   bottom: 24px;
   z-index: 200;
   width: min(520px, calc(100vw - 48px));
-  padding: 20px 24px;
-  border-radius: 8px;
-  background: var(--c-raised);
+  padding: 24px;
+  border-radius: var(--radius-dialog);
+  background: var(--c-bg);
   color: var(--c-text);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-panel);
 }
-.text { margin: 0 0 16px; font: var(--t-small); }
-.more { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.text { margin: 0 0 16px; font: var(--t-small); color: var(--c-text-2); }
+.more { color: var(--c-accent-text); text-decoration: underline; text-underline-offset: 3px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .primary,
 .secondary {
-  padding: 10px 20px;
-  border-radius: 999px;
-  font: 500 14px/20px var(--font);
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: var(--radius);
+  font: var(--t-action);
   cursor: pointer;
+  transition: background-color var(--d-hover), box-shadow var(--d-hover);
 }
 /* Both choices look equally easy to press: refusing must be as simple as agreeing */
-.primary { border: 1px solid var(--c-accent); background: var(--c-accent); color: var(--c-on-accent); }
-.secondary { border: 1px solid currentColor; background: transparent; color: inherit; }
-.primary:hover,
-.secondary:hover { opacity: 0.85; }
+.primary { background: var(--c-accent-fill); color: var(--c-on-accent); }
+.secondary { background: var(--c-surface); color: var(--c-text); box-shadow: inset 0 0 0 1px var(--c-field); }
+.primary:hover { background: var(--c-accent-hover); }
+.secondary:hover { background: var(--c-raised); }
 
 @media (max-width: 767px) {
   .notice { left: 16px; right: 16px; bottom: 16px; width: auto; padding: 16px; }

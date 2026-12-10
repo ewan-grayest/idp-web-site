@@ -13,7 +13,7 @@ export function BackButton({ spec }: { spec: string }) {
   return (
     <button
       type="button"
-      className={styles.action}
+      className={`${styles.action} ${styles.quiet}`}
       data-spec={spec}
       onClick={() => {
         if (cameFromSite()) router.back()

@@ -5,11 +5,13 @@
 .feed { display: flex; overflow-x: auto; gap: 16px; scroll-snap-type: x mandatory; list-style: none; padding: 0 0 16px; margin: 0; }
 .feed > li { flex: 0 0 min(360px, 78vw); scroll-snap-align: start; }
 .post { display: flex; flex-direction: column; gap: 12px; }
-.photo { display: block; position: relative; aspect-ratio: 1; overflow: hidden; background: var(--c-surface); }
+.photo { display: block; position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-panel); background: var(--c-surface); }
 .caption { font: var(--t-small); }
 .networks { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 28px; }
-.network, .submit { min-height: 44px; padding: 10px 20px; border: 1px solid var(--c-line); background: var(--c-tag-bg); color: var(--c-text); cursor: pointer; }
-.network[aria-pressed='true'], .network:hover, .submit:hover { background: var(--c-accent); color: var(--c-on-accent); }
+.network, .submit { min-height: 44px; padding: 10px 16px; border: 0; border-radius: var(--radius); box-shadow: inset 0 0 0 1px var(--c-line); background: var(--c-surface); color: var(--c-text); font: var(--t-action); cursor: pointer; }
+.network:hover { box-shadow: inset 0 0 0 1px var(--c-field); background: var(--c-raised); }
+.network[aria-pressed='true'], .submit { background: var(--c-accent-fill); color: var(--c-on-accent); box-shadow: none; }
+.submit:hover { background: var(--c-accent-hover); }
 .reviews { display: grid; gap: 24px; margin: 0 0 32px; padding: 0; list-style: none; }
 .review { border-top: 1px solid var(--c-line); padding-top: 20px; }
 .review p { margin: 12px 0; white-space: pre-wrap; }
@@ -17,10 +19,12 @@
 .meta time { font: var(--t-small); color: var(--c-muted); }
 .form { display: grid; gap: 16px; max-width: 680px; }
 .form label { display: grid; gap: 8px; }
-.form input:not([type='checkbox']), .form textarea { width: 100%; border: 1px solid var(--c-line); background: var(--c-surface); color: var(--c-text); padding: 12px; font: inherit; border-radius: 0; }
+.form label { font: 500 14px/20px var(--font); color: var(--c-text-2); }
+.form input:not([type='checkbox']), .form textarea { width: 100%; min-height: 40px; border: 0; box-shadow: inset 0 0 0 1px var(--c-field); background: var(--c-bg); color: var(--c-text); padding: 10px 14px; font: var(--t-body); border-radius: var(--radius-control); }
+.form input:not([type='checkbox']):focus-visible, .form textarea:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--c-accent); }
 .form textarea { resize: vertical; min-height: 120px; }
 .form .consent { display: flex; align-items: flex-start; gap: 10px; }
-.consent input { width: 20px; height: 20px; flex: none; accent-color: var(--c-accent); }
+.consent input { width: 20px; height: 20px; flex: none; accent-color: var(--c-accent-fill); }
 .consent a { text-decoration: underline; }
 .submit { justify-self: start; }
 .widget { width: 100%; border: 0; min-height: 360px; margin-top: 24px; }

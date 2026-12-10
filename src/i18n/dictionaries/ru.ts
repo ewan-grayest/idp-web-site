@@ -41,6 +41,11 @@ const ru = {
     inProgress: 'Страница в работе.',
     back: 'Вернуться',
   },
+  /** Closing call 3.6 / 5.10: a white panel above the enquiry button */
+  closing: {
+    title: 'Обсудим ваш интерьер',
+    note: 'Оставьте адрес почты: мы напишем и расскажем подробнее.',
+  },
   kinds: {
     residential: 'Жилой проект',
     public: 'Общественный проект',

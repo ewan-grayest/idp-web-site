@@ -67,7 +67,7 @@ One layout in every setup: prod and dev, local and remote, `Dockerfile` and comp
 **Design.**
 - Use tokens from `tokens.css`: no raw hex, and `--c-bg`/`--c-text`/`--c-accent` rather than the v0.1 aliases (`--c-ground`, `--c-light`, `--c-green`).
 - Everything must work in light and dark. Home, Promo and the photo viewer carry `.theme-dark` and stay dark.
-- Green `--c-accent` is a fill or underline. Green text uses `--c-accent-text`; text on green uses `--c-on-accent`.
+- Orange `--c-accent` is for underlines, dots, rings and drawings, never under text. Anything that carries text (buttons, picked chips, veils) uses `--c-accent-fill` with `--c-on-accent`; orange text uses `--c-accent-text`. Slate bands use `--c-slate` with `.theme-dark`; the electric blue `--c-blue` is one band per page at most.
 - Text over photos uses `--scrim-*` and `--on-photo-shadow`.
 - Nothing may depend on hover alone: touch screens need another way to see it. Tap targets are at least 44px.
 - Respect `prefers-reduced-motion` in JS as well as CSS. GSAP and autoplay must check it.

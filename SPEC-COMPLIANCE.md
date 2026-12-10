@@ -17,7 +17,7 @@ Source: `../technical specifications.pptx` (five slides). The current user brief
 | 5.7-b / 5.7.5 · public-only price enquiry | `/projects/public/[slug]` | Context includes project title, entity and originating URL |
 | 7 / 9 / 17; shared elements 7.1–7.3 | `/projects/{residential,public,archive}` | One collection template; draft selections apply explicitly; server and UI use the same configurable cap; selected tags persist in URL |
 | 6.1–6.7 · Get-Together partners | `/partners#partner-slug` | Program copy, partner selector, description, benefits, enquiry, horizontal projects, linked tags, map, contacts, capped GT feed |
-| 10.1–10.4 · press | `/press` | Horizontal article collection, source/date, green hover action, external original |
+| 10.1–10.4 · press | `/press` | Horizontal article collection, source/date, orange hover action, external original |
 | 11.1.1–11.1.5 / 11.2.1–11.2.4 | `/journal#entry-slug` | Shared editorial template; newest-first vertical timeline, horizontal photos, text, selected-entry sharing and short URL |
 | 12.1 / 12.2 | `/payment` | CMS payment information, return action; no checkout |
 | 13.1 | `/careers#entry-slug` | Shared editorial template; vacancies as content; no application form |
@@ -62,7 +62,7 @@ Consent boxes (0.1.9, 5.9.3) start unticked every time; reviews also need a sepa
 
 ## Deliberate scope and limits
 
-- Roboto, the spec's typeface, is self-hosted and free (SIL Open Font License 1.1); body text is the spec's 10pt. The three brand colors remain exact design tokens. Light/dark support uses a neutral gray palette.
+- The editorial studio design (Ewan, 2026-12-10) replaces the spec's typeface and colours: Source Serif 4 titles over Inter text (both self-hosted and free, SIL Open Font License 1.1), body at 16px; slate, white, cool grey and orange instead of Roboto at 10pt and the spec's grey and green. Light and dark themes remain; see `docs/design.md`.
 - CMS-approved social posts render without an Instagram API connection. Automatic feed synchronization is not enabled. External post links open in a new tab.
 - VK is optional and off by default. Enabling it requires a registered public site/app ID; its SDK is loaded only on the visitor's request. Live provider sign-in, permissions and cross-posting remain provider-managed and require acceptance testing on a registered domain. The site does not claim to detect private login sessions on other domains.
 - Local reviews require consent and moderation. They are not automatically cross-posted to social networks.

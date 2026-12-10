@@ -62,7 +62,7 @@ export function TagFilter({ tags, initial, path, max, labelledBy }: { tags: Tag[
           {t.projects.apply}
         </button>
         {(picked.length > 0 || initial.length > 0) && (
-          <button type="button" className={action.action} onClick={reset}>
+          <button type="button" className={`${action.action} ${action.quiet}`} onClick={reset}>
             {t.projects.reset}
           </button>
         )}

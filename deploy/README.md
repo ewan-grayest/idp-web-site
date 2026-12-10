@@ -15,20 +15,21 @@ Before trying a new host, `./scripts/check-image.sh` builds both images and star
 
 ## Release
 
-1. **Develop locally.** Merge every branch into `main` (an assistant asked for a release merges all of them, `claude/*` included) and push `main` to GitHub.
-2. **Rehearse:** `./start.sh` runs the production image against the local database, and `./scripts/check-image.sh` starts it the way a host does.
-3. **Bump the version** (shown in the footer), commit and push to `main`:
+The host deploys every push to `main` by itself (Ewan, 2026-12-10): pushing `main` is the release. Migrations apply
+when the new container starts, so the backup comes before the push.
+
+1. **Rehearse:** `./start.sh` runs the production image against the local database, and `./scripts/check-image.sh` starts it the way a host does.
+2. **Back up the live site** before pushing: admin → «Резервные копии» → make a backup, then download it. Migrations can't be undone.
+3. **Merge, bump the version and push once.** Merge every branch into `main` (an assistant asked for a release merges all of them, `claude/*` included), bump the version (shown in the footer) and commit, then push `main` in one go, so the host builds one release, not two:
    ```bash
    npm run version:patch        # or version:minor / version:major
    git commit -am "Release $(node -p 'require("./package.json").version')"
    git push
    ```
-4. **Back up the live site:** admin → «Резервные копии» → make a backup, then download it. Migrations can't be undone.
-5. **Deploy** the site in the host's panel. Prefer a manual deploy over auto-deploy on every push, so merging work doesn't put it live by itself.
-   Migrations apply when the new container starts. Leave the database container alone: rebuild it only when `deploy/db/Dockerfile` changes.
-6. **Check** that the footer shows the new version.
+   Leave the database container alone: rebuild it only when `deploy/db/Dockerfile` changes.
+4. **Check** in the host's panel that the build finished, then that the footer shows the new version.
 
-**Rollback:** redeploy the previous build in the host's panel. If the release changed the database, restore the step 4 backup from the admin.
+**Rollback:** redeploy the previous build in the host's panel. If the release changed the database, restore the step 2 backup from the admin.
 
 On a hosting platform, make backups from the admin (`pg_dump` is inside the image). The Terminal scripts in `scripts/`
 work through `docker compose` on a machine you control (see `BACKUP.md`).

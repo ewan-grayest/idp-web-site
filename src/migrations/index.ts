@@ -17,6 +17,7 @@ import * as migration_20261112_215326_site_settings_tabs_slide_names from './202
 import * as migration_20261112_222002_promo_background from './20261112_222002_promo_background';
 import * as migration_20261120_192136_media_tags from './20261120_192136_media_tags';
 import * as migration_20261208_202042_promo_videos from './20261208_202042_promo_videos';
+import * as migration_20261210_185335_site_logos from './20261210_185335_site_logos';
 
 export const migrations = [
   {
@@ -113,5 +114,10 @@ export const migrations = [
     up: migration_20261208_202042_promo_videos.up,
     down: migration_20261208_202042_promo_videos.down,
     name: '20261208_202042_promo_videos',
+  },
+  {
+    up: migration_20261210_185335_site_logos.up,
+    down: migration_20261210_185335_site_logos.down,
+    name: '20261210_185335_site_logos',
   },
 ];

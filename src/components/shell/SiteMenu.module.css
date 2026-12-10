@@ -37,6 +37,8 @@
 }
 .logo::after { content: ''; position: absolute; inset: auto 0 0 0; height: 6px; background: var(--c-green); }
 .logo:hover { color: var(--c-ground); }
+/* The header's uploaded logo, where the header has it (LogoImage) */
+.logoImage { display: flex; align-items: center; min-width: 44px; min-height: 44px; }
 .close {
   width: 48px;
   height: 48px;

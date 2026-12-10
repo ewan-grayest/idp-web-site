@@ -1,0 +1,22 @@
+/* 0.1.1 uploaded logo: as high as the header's «ID» square, never under the 44px tap target, and as wide as it is drawn */
+.img {
+  display: block;
+  width: auto;
+  height: max(44px, calc(var(--header-h) * 0.53));
+  max-width: 160px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* One file per theme: the same order of decision as tokens.css (saved choice, else the system setting) */
+.img[data-for='dark'] { display: none; }
+:global(:root[data-theme='dark']) .img[data-for='light'] { display: none; }
+:global(:root[data-theme='dark']) .img[data-for='dark'] { display: block; }
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme])) .img[data-for='light'] { display: none; }
+  :global(:root:not([data-theme])) .img[data-for='dark'] { display: block; }
+}
+
+@media (max-width: 767px) {
+  .img { max-width: 96px; }
+}

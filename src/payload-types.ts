@@ -1380,6 +1380,18 @@ export interface SiteSetting {
    */
   homeSlideNames: 'project' | 'show' | 'hide';
   /**
+   * At the top left of every page but Home and the promo video, and in the site menu; it leads Home. 44 px high, up to 160 px wide (96 px on phones). Grey at rest, in colour when pointed at.
+   */
+  headerLogo?: (number | null) | Media;
+  /**
+   * Optional: a light version, for when the «Header logo» does not show on a dark background. Without it, the dark theme shows the «Header logo».
+   */
+  headerLogoDark?: (number | null) | Media;
+  /**
+   * In the middle of Home, between the two sliders; it leads to the «Our team» page. Home is always dark, with photos behind it: the logo needs a background or a light colour. Up to 132 px high and 280 px wide (96 and 200 px on phones).
+   */
+  homeLogo?: (number | null) | Media;
+  /**
    * Off: no page shows a feed.
    */
   feedsEnabled?: boolean | null;
@@ -1512,6 +1524,9 @@ export interface PageTextsSelect<T extends boolean = true> {
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
   homeSlideNames?: T;
+  headerLogo?: T;
+  headerLogoDark?: T;
+  homeLogo?: T;
   feedsEnabled?: T;
   studioHashtag?: T;
   partnerHashtag?: T;

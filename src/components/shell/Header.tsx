@@ -8,10 +8,12 @@ import { Link } from '@/i18n/Link'
 import { defaultLocale } from '@/i18n/locales'
 import { ENQUIRE_EVENT, type EnquireDetail } from '@/lib/enquire'
 import { checkLead, forgetRememberedConsent, sendLead } from '@/lib/leads'
+import type { HeaderLogo } from '@/lib/logo'
 import { LEGAL_LINKS } from '@/lib/privacy'
 import { personPath, projectKinds, projectPath, type ProjectKind } from '@/lib/routes'
 import { applyTheme, currentTheme, THEME_EVENT, type Theme } from '@/lib/theme'
 import { MailIcon, MenuIcon, MoonIcon, PhoneIcon, SearchIcon, SendIcon, SunIcon } from './Icons'
+import { LogoImage } from './LogoImage'
 import { SiteMenu } from './SiteMenu'
 import styles from './Header.module.css'
 
@@ -25,8 +27,11 @@ type PartnerDoc = { id: number; name: string; slug: string }
 type EntryDoc = { id: number; title: string; slug: string }
 type PressDoc = { id: number; title: string; source: string; url?: string }
 
-/** Header 0.1: fixed, contextual. Hidden on Home and Promo (see SiteChrome). */
-export function Header({ title, phone, email: studioEmail }: { title: string; phone: string; email: string }) {
+/**
+ * Header 0.1: fixed, contextual. Hidden on Home and Promo (see SiteChrome).
+ * `logo`: the file uploaded for 0.1.1 in site settings (Ewan, 2026-12-10); without one, the «ID» square.
+ */
+export function Header({ title, phone, email: studioEmail, logo }: { title: string; phone: string; email: string; logo?: HeaderLogo }) {
   const pathname = usePathname()
   const { locale, t, href } = useI18n()
   const [mode, setMode] = useState<Mode>(null)
@@ -196,8 +201,8 @@ export function Header({ title, phone, email: studioEmail }: { title: string; ph
       <div className={styles.left}>
         {/* 0.1.1 leads Home, as the spec has it, and Home then opens without the promo video; the site menu has its
             own button at the right (Ewan, 2026-11-29; from 2026-11-11 to then the logo opened the menu) */}
-        <Link href="/" className={styles.logo} aria-label={t.header.home} data-spec="0.1.1">
-          <span>ID</span>
+        <Link href="/" className={logo ? styles.logoImage : styles.logo} aria-label={t.header.home} data-spec="0.1.1">
+          {logo ? <LogoImage logo={logo} /> : <span>ID</span>}
         </Link>
         <span className="spec-id">0.1.1</span>
 
@@ -294,7 +299,7 @@ export function Header({ title, phone, email: studioEmail }: { title: string; ph
           {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
         </button>
         {/* The site menu, not in the spec: the last button (Ewan, 2026-11-29) */}
-        <SiteMenu buttonClassName={styles.iconBtn} phone={phone} email={studioEmail}>
+        <SiteMenu buttonClassName={styles.iconBtn} phone={phone} email={studioEmail} logo={logo}>
           <MenuIcon />
         </SiteMenu>
         <span className="spec-id">0.1.3–5</span>

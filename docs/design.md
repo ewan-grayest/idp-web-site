@@ -98,7 +98,7 @@ Breakpoints: phone 360–767, tablet 768–1279, desktop 1280–1919, wide 1920+
 ## Shared components
 
 **Header 0.1** (`shell/Header.tsx`). Fixed, on `--c-surface`, hairline below; hidden on Home and Promo.
-- Logo 0.1.1: greyscale at rest, colour on hover. It links Home, as in the spec, and Home then opens without the promo video (Ewan, 2026-11-29; from 2026-11-11 to then it opened the site menu).
+- Logo 0.1.1: greyscale at rest, colour on hover. It links Home, as in the spec, and Home then opens without the promo video (Ewan, 2026-11-29; from 2026-11-11 to then it opened the site menu). The «ID» square until a file is uploaded in site settings → «Логотип» (Ewan, 2026-12-10): then the file itself (`shell/LogoImage.tsx`), 44px high and up to 160px wide (96px on phones), also in the site menu. A dark-theme file, if there is one, is swapped in by CSS, by the same order of decision as the themes, so there is no flash.
 - Section title 0.1.2: the page title, replaced on scroll by the nearest section above the header line that has `data-header-title`.
 - Then the icon buttons: call 0.1.3 (reveals phone 0.1.6), mail 0.1.4 (opens the email field 0.1.7 and consent 0.1.8–0.1.10, and becomes the send button), search 0.1.5 (opens the search form), theme, and last the site menu button. On phones the theme switch moves into the menu.
 
@@ -128,7 +128,7 @@ Numbers are the spec's page roles, keyed in `src/lib/routes.ts`. Russian address
 
 | # | Address | Page | Design notes |
 |---|---|---|---|
-| 1 | `/` | Home | Two 50/50 full-screen sliders (left public, right residential) with a floating logo. Pointing expands a half and pauses. Phones stack them. Always dark, no header or footer. |
+| 1 | `/` | Home | Two 50/50 full-screen sliders (left public, right residential) with a floating logo: the «ID» square, or the file uploaded in site settings, up to 132×280px with the square's lift, growth and reflection (Ewan, 2026-12-10). Pointing expands a half and pauses. Phones stack them; an uploaded logo is then centred in the room left of the language list. Always dark, no header or footer. |
 | 2 | `/promo` | Promo video | Full-screen, always dark. Also opens the site: over Home once per browser session, when the visit begins at Home, never when Home is reached from another page. Not in the menu. Its end, Close, Escape or a click on it show Home; stopped, a click starts it. Until it starts: its first frame, or an image or GIF chosen for that video in Studio → Promo video. Each showing brings the next video in that list; a screen taller than wide plays a video's vertical version, and each language may have its own video. |
 | 3 | `/studio` | Studio and team | Mission, team strip with an open card, history timeline, journal covers, map and address, partner tiles. |
 | 4 | `/team/[slug]` | Person | Wide photo, role, name, quote, interests, achievements, projects, "ask me". Bare `/team` is still a stand-in. |

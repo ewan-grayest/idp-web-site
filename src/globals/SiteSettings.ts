@@ -104,6 +104,66 @@ export const SiteSettings: GlobalConfig = {
           ],
         },
         {
+          // Ewan, 2026-12-10: logo files for the header 0.1.1 and Home 1.1; until then both were the «ID» square
+          label: tr('Логотип', 'Logo', '标志'),
+          description: tr(
+            'Картинка вместо квадрата «ID». Лучше всего PNG или WebP с прозрачным фоном или SVG, без пустых полей вокруг знака. Пустое поле: на этом месте остаётся квадрат «ID».',
+            'An image in place of the «ID» square. Best a PNG or WebP with a transparent background, or an SVG, with no empty margin around the mark. An empty field keeps the «ID» square in that place.',
+            '用图片代替“ID”方块。最好使用透明背景的 PNG、WebP 或 SVG，标志周围不留空白。字段留空：该位置仍显示“ID”方块。',
+          ),
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'headerLogo',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: tr('Логотип в шапке', 'Header logo', '页眉标志'),
+                  filterOptions: { mimeType: { contains: 'image' } },
+                  admin: {
+                    width: '50%',
+                    description: tr(
+                      'Слева вверху на каждой странице, кроме главной и промо-видео, и в меню сайта; ведёт на главную. Высота 44 px, ширина до 160 px (на телефоне до 96 px). В покое серый, в цвете при наведении.',
+                      'At the top left of every page but Home and the promo video, and in the site menu; it leads Home. 44 px high, up to 160 px wide (96 px on phones). Grey at rest, in colour when pointed at.',
+                      '显示在除首页和宣传视频外每个页面的左上角及网站菜单中；点击回到首页。高 44 px，宽不超过 160 px（手机上不超过 96 px）。平时为灰色，鼠标指向时显示彩色。',
+                    ),
+                  },
+                },
+                {
+                  name: 'headerLogoDark',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: tr('Логотип в шапке для тёмной темы', 'Header logo for the dark theme', '深色主题的页眉标志'),
+                  filterOptions: { mimeType: { contains: 'image' } },
+                  admin: {
+                    width: '50%',
+                    description: tr(
+                      'Необязательно: светлый вариант, если «Логотип в шапке» не виден на тёмном фоне. Без него тёмная тема показывает «Логотип в шапке».',
+                      'Optional: a light version, for when the «Header logo» does not show on a dark background. Without it, the dark theme shows the «Header logo».',
+                      '可选：浅色版本，用于“页眉标志”在深色背景上看不清时。未上传时，深色主题显示“页眉标志”。',
+                    ),
+                  },
+                },
+              ],
+            },
+            {
+              name: 'homeLogo',
+              type: 'upload',
+              relationTo: 'media',
+              label: tr('Логотип на главной', 'Home logo', '首页标志'),
+              filterOptions: { mimeType: { contains: 'image' } },
+              admin: {
+                description: tr(
+                  'В центре главной, между двумя слайдерами; ведёт на страницу «Наша команда». Главная всегда тёмная, с фото позади: логотипу нужен фон или светлый цвет. До 132 px в высоту и 280 px в ширину (на телефоне 96 и 200 px).',
+                  'In the middle of Home, between the two sliders; it leads to the «Our team» page. Home is always dark, with photos behind it: the logo needs a background or a light colour. Up to 132 px high and 280 px wide (96 and 200 px on phones).',
+                  '显示在首页中央、两个轮播之间；点击进入“我们的团队”页面。首页始终为深色，背后是照片：标志需要有底色或使用浅色。高不超过 132 px，宽不超过 280 px（手机上为 96 和 200 px）。',
+                ),
+              },
+            },
+          ],
+        },
+        {
           label: tr('Ленты соцсетей', 'Social feeds', '社交动态'),
           description: tr(
             'Посты из раздела «Социальные ленты»: на страницах «Студия», «Партнёры», сотрудников и проектов.',

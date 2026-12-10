@@ -44,6 +44,19 @@
 }
 .logo:hover { filter: none; color: var(--c-ground); }
 
+/* 0.1.1 with a logo uploaded in site settings (Ewan, 2026-12-10): the file itself, grey at rest and in colour on hover
+   like the square; its size is in LogoImage.module.css */
+.logoImage {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  filter: grayscale(1);
+  transition: filter 0.3s;
+}
+.logoImage:hover { filter: none; }
+
 .titleWrap { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .rule { width: 1.5px; height: 32px; background: var(--c-mid); flex: none; }
 .title {

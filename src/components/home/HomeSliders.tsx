@@ -8,6 +8,7 @@ import { LanguageLinks } from '@/components/shell/LanguageLinks'
 import { useI18n } from '@/i18n/client'
 import { Link } from '@/i18n/Link'
 import type { Slide } from '@/lib/homeSlides'
+import type { Logo } from '@/lib/logo'
 import styles from './HomeSliders.module.css'
 
 type Side = 'left' | 'right'
@@ -39,13 +40,14 @@ const SWIPE = 40
  * 1.1: floating logo, grows 20% on hover and opens the Studio page 3 (Ewan, 2026-10-25; the spec has it open the
  * promo video, which plays by itself over Home once per session and stays at /promo). A spec pass on 2026-11-02 had
  * put the promo link back by mistake; restored 2026-11-21.
+ * `logo`: the file uploaded for 1.1 in site settings, shown in place of the «ID» square (Ewan, 2026-12-10).
  */
-export function HomeSliders({ left, right }: { left: Slide[]; right: Slide[] }) {
+export function HomeSliders({ left, right, logo }: { left: Slide[]; right: Slide[]; logo?: Logo }) {
   const { t } = useI18n()
   const [open, setOpen] = useState<Side | null>(null)
   const [hidden, setHidden] = useState(false)
   const [still, setStill] = useState(false)
-  const logo = useRef<HTMLAnchorElement>(null)
+  const logoLink = useRef<HTMLAnchorElement>(null)
 
   useEffect(() => {
     const onVis = () => setHidden(document.visibilityState === 'hidden')
@@ -67,7 +69,7 @@ export function HomeSliders({ left, right }: { left: Slide[]; right: Slide[] }) 
     const dx = e.clientX - (box.left + box.width / 2)
     // Widest of the logo at its 20% hover size and the language list, plus a margin
     const langs = e.currentTarget.querySelector<HTMLElement>('[data-language-links]')
-    const strip = Math.max((logo.current?.offsetWidth ?? 0) * 0.6, (langs?.offsetWidth ?? 0) / 2) + STRIP_MARGIN
+    const strip = Math.max((logoLink.current?.offsetWidth ?? 0) * 0.6, (langs?.offsetWidth ?? 0) / 2) + STRIP_MARGIN
     setOpen(Math.abs(dx) <= strip ? null : dx < 0 ? 'left' : 'right')
   }
 
@@ -110,8 +112,8 @@ export function HomeSliders({ left, right }: { left: Slide[]; right: Slide[] }) 
         <ChevronIcon dir="right" />
         {t.home.residential}
       </span>
-      <Link ref={logo} href="/studio" className={styles.logo} aria-label={t.home.logo} data-spec="1.1">
-        ID
+      <Link ref={logoLink} href="/studio" className={logo ? styles.logoImage : styles.logo} aria-label={t.home.logo} data-spec="1.1">
+        {logo ? <img className={styles.logoImg} src={logo.src} width={logo.width} height={logo.height} alt="" fetchPriority="high" /> : 'ID'}
       </Link>
       <LanguageLinks className={styles.langs} pill />
     </div>

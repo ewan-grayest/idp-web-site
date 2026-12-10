@@ -2,6 +2,7 @@ import { defineConfig, devices } from '@playwright/test'
 
 const options = /intro-options\.spec\.ts/
 const homeName = /home-name\.spec\.ts/
+const logos = /logos\.spec\.ts/
 // Port 3100, never 3000: the site ./start.sh runs is there, and these tests change settings, content and backups
 const baseURL = process.env.BASE_URL || 'http://localhost:3100'
 
@@ -23,12 +24,14 @@ export default defineConfig({
     launchOptions: process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {},
   },
   projects: [
-    { name: 'desktop', testIgnore: [options, homeName], use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
-    { name: 'phone', testIgnore: [options, homeName], use: { ...devices['Pixel 7'] } },
+    { name: 'desktop', testIgnore: [options, homeName, logos], use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
+    { name: 'phone', testIgnore: [options, homeName, logos], use: { ...devices['Pixel 7'] } },
     // Changes the intro video settings for the whole site, so it runs once the others are done
     { name: 'intro-options', testMatch: options, dependencies: ['desktop', 'phone'], use: { ...devices['Desktop Chrome'] } },
     // Takes a name off a Home slide for the whole site, so it also runs once the others are done
     { name: 'home-name', testMatch: homeName, dependencies: ['desktop', 'phone'], use: { ...devices['Desktop Chrome'] } },
+    // Puts uploaded logos in the header and on Home for the whole site, so it also runs once the others are done
+    { name: 'logos', testMatch: logos, dependencies: ['desktop', 'phone'], use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: process.env.BASE_URL
     ? undefined

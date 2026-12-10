@@ -49,6 +49,8 @@
   box-shadow: 0 0 0 2px var(--c-slate);
 }
 .logo:hover { color: var(--c-slate); }
+/* The header's uploaded logo, where the header has it (LogoImage) */
+.logoImage { display: flex; align-items: center; min-width: 44px; min-height: 44px; }
 .close {
   width: 44px;
   height: 44px;

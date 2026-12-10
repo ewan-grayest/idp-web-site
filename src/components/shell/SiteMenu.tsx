@@ -7,10 +7,12 @@ import { createPortal } from 'react-dom'
 import { useI18n } from '@/i18n/client'
 import { Link } from '@/i18n/Link'
 import { splitLocale } from '@/i18n/locales'
+import type { HeaderLogo } from '@/lib/logo'
 import { menuMain, menuMore } from '@/lib/site'
 import { applyTheme, currentTheme, THEME_EVENT, type Theme } from '@/lib/theme'
 import { CloseIcon, MoonIcon, SunIcon } from './Icons'
 import { LanguageLinks } from './LanguageLinks'
+import { LogoImage } from './LogoImage'
 import styles from './SiteMenu.module.css'
 
 /**
@@ -19,8 +21,21 @@ import styles from './SiteMenu.module.css'
  * Home has none. Not in the spec, which only had the footer 0.3.5: added when Ewan found the site had no navigation
  * (2026-10-25). The menu's first link and its own logo lead to Home, which opens without the promo video.
  * Opens over the page; Escape or the cross closes it and gives focus back to the button; a link closes it too.
+ * Its logo is the header's: the file uploaded for 0.1.1, or the «ID» square (Ewan, 2026-12-10).
  */
-export function SiteMenu({ buttonClassName, children, phone, email }: { buttonClassName: string; children: React.ReactNode; phone: string; email: string }) {
+export function SiteMenu({
+  buttonClassName,
+  children,
+  phone,
+  email,
+  logo,
+}: {
+  buttonClassName: string
+  children: React.ReactNode
+  phone: string
+  email: string
+  logo?: HeaderLogo
+}) {
   const { t } = useI18n()
   const { path } = splitLocale(usePathname() || '/')
   const [open, setOpen] = useState(false)
@@ -101,8 +116,8 @@ export function SiteMenu({ buttonClassName, children, phone, email }: { buttonCl
         createPortal(
           <div ref={panel} id={id} className={styles.panel} role="dialog" aria-modal="true" aria-label={t.menu.label} data-site-menu-panel>
             <div className={styles.top}>
-              <Link href="/" className={styles.logo} aria-label={t.header.home} onClick={go}>
-                ID
+              <Link href="/" className={logo ? styles.logoImage : styles.logo} aria-label={t.header.home} onClick={go}>
+                {logo ? <LogoImage logo={logo} /> : 'ID'}
               </Link>
               <button type="button" className={styles.close} aria-label={t.menu.close} onClick={close} data-menu-close>
                 <CloseIcon />

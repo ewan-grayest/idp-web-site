@@ -3,6 +3,7 @@ import { cookies } from 'next/headers'
 import { HomeSliders } from '@/components/home/HomeSliders'
 import { PromoVideo } from '@/components/promo/PromoVideo'
 import { getHomeSlides } from '@/lib/homeSlides'
+import { getLogos } from '@/lib/settings'
 import { INTRO_COOKIE, PROMO_COOKIE } from '@/lib/site'
 import { getPromoVideo } from '@/lib/studio'
 
@@ -17,7 +18,7 @@ import { getPromoVideo } from '@/lib/studio'
 export const dynamic = 'force-dynamic'
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const [{ left, right }, jar, query] = await Promise.all([getHomeSlides(), cookies(), searchParams])
+  const [{ left, right }, jar, query, logos] = await Promise.all([getHomeSlides(), cookies(), searchParams, getLogos()])
   const asked = 'intro' in query
   const video = jar.has(INTRO_COOKIE) && !asked ? null : await getPromoVideo(jar.get(PROMO_COOKIE)?.value)
   // Switched off in Studio → Promo video: Home opens straight away, except for /?intro
@@ -38,7 +39,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           intro
         />
       )}
-      <HomeSliders left={left} right={right} />
+      <HomeSliders left={left} right={right} logo={logos.home} />
     </>
   )
 }

@@ -94,7 +94,7 @@ Globals, all publicly readable:
 
 - `studio`: `promoVideos[]`, shown one per showing in turn (`nextPromo` in `src/lib/promo.ts`), each with `video` and `videoVertical` (both per language: a language without its own `video` plays the Russian pair, `filesFor`), `show`, and what shows until it starts, `background` (`frame` or `image`) and `backgroundImage`; the switches for all of them, `introOnFirstVisit`, `promoAutoplay`, `promoSound`; `mission`, `vision`; `history[]`; `address`, `lat`, `lng`, `zoom`; `phone`, `email`, `partnersPhone`, `partnersEmail`, `social`; `company`, `inn`, `kpp`, `ogrn`, `legalAddress`, `bank`.
 - `page-texts`: `gt`, `payment`, `media`, all rich text.
-- `site-settings` (staff update): `homeSlideNames` (`project`, `show` or `hide`: overrides each project's `homeShowName` on the Home slides, `src/lib/slideNames.ts`); `feedsEnabled`, `studioHashtag`, `partnerHashtag`; `reviewsEnabled`, `defaultNetwork`, `vkEnabled`, `vkAppId`; `limits{…}` (`src/lib/limits.ts`). The admin tabs are layout only. `mapProvider` and `facebookAppId` are hidden and kept for older backups.
+- `site-settings` (staff update): `homeSlideNames` (`project`, `show` or `hide`: overrides each project's `homeShowName` on the Home slides, `src/lib/slideNames.ts`); `headerLogo`, `headerLogoDark`, `homeLogo` (uploads to `media`, images only; read by `getLogos` in `src/lib/settings.ts` and shaped by `src/lib/logo.ts`, empty keeps the «ID» mark; the slate header always shows `headerLogoDark`, the light version, when there is one); `feedsEnabled`, `studioHashtag`, `partnerHashtag`; `reviewsEnabled`, `defaultNetwork`, `vkEnabled`, `vkAppId`; `limits{…}` (`src/lib/limits.ts`). The admin tabs are layout only. `mapProvider` and `facebookAppId` are hidden and kept for older backups.
 
 Behaviour to preserve:
 
@@ -213,7 +213,7 @@ Development never pushes the schema (`push: false`): `npm run dev` and `./start.
 | Project | Runs |
 |---|---|
 | `desktop` (1440×900), `phone` (Pixel 7) | All specs except below |
-| `intro-options`, `home-name` | Only their own spec, after the two above, because they change site-wide settings |
+| `intro-options`, `home-name`, `logos` | Only their own spec, after the two above, because they change site-wide settings |
 
 **Before finishing a change**: `npm run lint`, `npm test`, the related e2e spec, and `npm run build` if it touches routes, config or schema.
 

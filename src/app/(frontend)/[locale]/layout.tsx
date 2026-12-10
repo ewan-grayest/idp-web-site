@@ -19,6 +19,7 @@ import { I18nProvider } from '@/i18n/client'
 import { locales, localePath, PATH_HEADER } from '@/i18n/locales'
 import { getLocale, getT } from '@/i18n/server'
 import { getContacts } from '@/lib/pages'
+import { getLogos } from '@/lib/settings'
 import { themeScript } from '@/lib/theme'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -48,7 +49,7 @@ export const viewport: Viewport = {
 const showIdsScript = `if(new URLSearchParams(location.search).has('ids'))document.documentElement.setAttribute('data-show-ids','')`
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
-  const [locale, contacts] = await Promise.all([getLocale(), getContacts()])
+  const [locale, contacts, logos] = await Promise.all([getLocale(), getContacts(), getLogos()])
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
@@ -56,7 +57,9 @@ export default async function FrontendLayout({ children }: { children: React.Rea
       </head>
       <body>
         <I18nProvider locale={locale}>
-          <SiteChrome contacts={contacts}>{children}</SiteChrome>
+          <SiteChrome contacts={contacts} logo={logos.header}>
+            {children}
+          </SiteChrome>
           <CookieNotice />
           <SpecInspector />
         </I18nProvider>

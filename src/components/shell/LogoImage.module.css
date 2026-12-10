@@ -1,0 +1,13 @@
+/* 0.1.1 uploaded logo: as high as the header's round mark, never under the 44px tap target, and as wide as it is drawn */
+.img {
+  display: block;
+  width: auto;
+  height: 44px;
+  max-width: 160px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+@media (max-width: 767px) {
+  .img { max-width: 96px; }
+}

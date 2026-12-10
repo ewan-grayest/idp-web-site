@@ -1380,11 +1380,11 @@ export interface SiteSetting {
    */
   homeSlideNames: 'project' | 'show' | 'hide';
   /**
-   * At the top left of every page but Home and the promo video, and in the site menu; it leads Home. 44 px high, up to 160 px wide (96 px on phones). Grey at rest, in colour when pointed at.
+   * At the top left of every page but Home and the promo video, and in the site menu; it leads Home. The header is dark (slate) in both themes: the logo needs a light colour or a background, or upload a light version beside it. 44 px high, up to 160 px wide (96 px on phones). Grey at rest, in colour when pointed at.
    */
   headerLogo?: (number | null) | Media;
   /**
-   * Optional: a light version, for when the «Header logo» does not show on a dark background. Without it, the dark theme shows the «Header logo».
+   * Optional: a light version for the dark header, for when the «Header logo» does not show on it. When there is one, the header and the menu show it in both themes; without it, the «Header logo».
    */
   headerLogoDark?: (number | null) | Media;
   /**

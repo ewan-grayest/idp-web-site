@@ -129,6 +129,57 @@ Every start, local or on a host, applies the migrations not yet in the database.
 - Pages in `src/app/(frontend)/[locale]/` get the language from the address. Use `Link` from `@/i18n/Link` for internal links,
   `useI18n()` in client components and `getT()` / `getLocale()` in server code.
 - Adding a language: its code in `src/i18n/locales.ts`, a dictionary file, its admin language in `payload.config.ts`, then `npx payload migrate:create`.
+  «Перевести» (below) offers it at once.
+
+### AI translation
+
+«Перевести», beside «Сохранить» on every entry with translatable texts (projects, people, tags, partners, journal, press,
+lifestyle, careers, legal documents, social posts, photo descriptions, «Наша команда» and «Тексты страниц»), fills the
+other content languages from the one being edited:
+
+1. Fill in and save the entry in one language (usually Russian), with «Язык контента» on that language.
+2. «Перевести» → tick the languages to fill (all the others are ticked; a language added later appears by itself) →
+   «Только пустые поля» (keeps finished translations) or «Все поля» (replaces them, also ones made by hand) → optionally
+   a note for the translator («обращение на «вы»», «Солянка не переводить») → «Перевести».
+3. The drawer shows each language's progress. When it is done, open each language with its button and read it through:
+   it is a machine translation. Legal documents need a lawyer's check in every language anyway.
+
+What changes: text, textarea and rich text fields, also inside photos (product names), achievements and the history,
+with bold words and links kept on their words. What does not: photos and videos (a language without its own file keeps
+showing the Russian one), links to other entries, slugs, dates, numbers, and texts with no letters, such as «10%».
+The saved text is translated, so the button asks to save first; Russian is never changed unless it is a ticked target.
+The model gets the site's context (an interior design studio), the page and the place of each text («Project › Main ›
+Title»), and keeps names such as ID project and ID Lab.
+
+**Setting it up: GigaChat (default, free).** GigaChat is Sber's model: Russian, so the host in Russia reaches it, and free
+for individuals within the yearly Freemium tokens, which are ample for a site this size. Foreign free services are no
+option from a Russian server: Gemini refuses Russia and OpenRouter left it in June 2026.
+
+1. Sign in with Sber ID at [developers.sber.ru/studio](https://developers.sber.ru/studio), create a GigaChat API
+   project and open its settings.
+2. Copy its «Authorization key» (Ключ авторизации: a long Base64 string, not the Client Secret).
+3. Set `TRANSLATE_API_KEY` to it on the host (the panel's variables, or `deploy/.env`) and in `.env` for `npm run dev`,
+   then recreate the container. «Обслуживание» → «Диагностика» shows the settings it uses.
+
+GigaChat's servers use the Russian Trusted Root CA, which the site trusts for GigaChat's requests only
+(`src/lib/russianRootCa.ts`, valid until 2032), so nothing needs installing. A business key uses `TRANSLATE_SCOPE`.
+
+| Setting | Value |
+| --- | --- |
+| `TRANSLATE_API_KEY` | GigaChat's Authorization key, or another service's API key. Empty: translation is off and the button says so |
+| `TRANSLATE_PROVIDER` | `gigachat` (default) or `openai`: any service with an OpenAI-compatible `/chat/completions` |
+| `TRANSLATE_API_URL` | Where `/chat/completions` is. Default for GigaChat `https://gigachat.devices.sberbank.ru/api/v1`; required for `openai` |
+| `TRANSLATE_MODEL` | Default for GigaChat `GigaChat-2-Max`; required for `openai` |
+| `TRANSLATE_SCOPE` | GigaChat only: `GIGACHAT_API_PERS` (individuals, default), `GIGACHAT_API_B2B` or `GIGACHAT_API_CORP` (businesses) |
+
+**Another service** (`TRANSLATE_PROVIDER=openai`), for example YandexGPT (`TRANSLATE_API_URL=https://llm.api.cloud.yandex.net/v1`,
+`TRANSLATE_MODEL=gpt://<folder id>/yandexgpt/latest`, paid after a trial grant), Cloud.ru Foundation Models, DeepSeek,
+or Ollama on a computer of your own (`http://<host>:11434/v1`, no key needed). Mind where it is: from a Russian host,
+foreign services may be unreachable, and the texts sent include team members' names.
+
+One translation runs at a time (GigaChat's free tier answers one request at a time); a long legal document takes a few
+minutes per language. A task's progress lives in the site's memory, so a restart loses the drawer's view of it (the
+languages it already saved stay saved).
 
 ## Server hosting
 
@@ -341,3 +392,4 @@ The verifier creates marked fixtures only in that database and exercises page ro
 - Photos are cropped around a focal point (Ewan, 2026-11-20). Every box that covers a photo (Home slides, project strip and stages, cards, author and person photos, partner, press, journal and entry photos, feeds, the promo background) uses `object-position` at the photo's focal point, Payload's `focalX` / `focalY`, so that point is always on screen; photos nobody set keep the centre crop. «Кадрирование на сайте» on a file's page shows the photo with a grid: the frame is the fixed area, which every ticked place shows; hatching is the adaptive area, which only some places or screens show; shaded, only the full screen viewer. The places are the site's boxes at the usual screen sizes (`cropFormats` in `src/lib/crops.ts`), grouped as Главная, Страница проекта, Карточки, Широкие кадры; each also shows in miniature. Drag the point, click the photo or use the arrow keys, then save. Keep `cropFormats` in step when a box on the site changes shape.
 - Files can carry the site's shared tags (Ewan, 2026-11-20). Search engines always get them: a project page describes itself and each of its photos in schema.org structured data (JSON-LD), with the photo's tags as its keywords. Visitors see them only when the file's «Показывать теги на сайте» is ticked: under the photo in the project's full screen viewer, each opening the project list of that kind filtered by the tag. So that the link finds the project, the list filter counts the tags a project's photos show as the project's own. `src/lib/photoTags.ts`.
 - The site must start on any Docker host (Ewan, 2026-11-05), so one image takes all its settings at start, including `NEXT_PUBLIC_*`, which are no longer build arguments. Hosts that keep no files between deploys stay unsupported, because uploads live on disk and foreign storage services are avoided.
+- AI translation of content in the admin (Ewan, 2026-12-14): «Перевести» beside «Сохранить» fills the other content languages from the one being edited, picked per run, with «Только пустые поля» or «Все поля» and an optional note for the translator; languages added later are offered by themselves. The service had to be free and reachable from the host in Russia, so it is GigaChat by default (Freemium tokens for individuals), with any OpenAI-compatible service as the alternative; the choice of GigaChat was the assistant's, open to change. Uploads, including per-language videos, are never copied into another language. See "AI translation" above; `src/lib/translateJobs.ts`.

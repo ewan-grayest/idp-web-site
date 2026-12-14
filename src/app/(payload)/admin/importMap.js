@@ -1,4 +1,5 @@
 import { HotspotPicker as HotspotPicker_485e087bfdb988b631a2a940b2b7bfc9 } from '../../../components/admin/HotspotPicker'
+import { TranslateButton as TranslateButton_61480030374e544d4ac4a5e789bfd0bf } from '../../../components/admin/translate/TranslateButton'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { LexicalDiffComponent as LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -37,6 +38,7 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 /** @type import('payload').ImportMap */
 export const importMap = {
   "/components/admin/HotspotPicker#HotspotPicker": HotspotPicker_485e087bfdb988b631a2a940b2b7bfc9,
+  "/components/admin/translate/TranslateButton#TranslateButton": TranslateButton_61480030374e544d4ac4a5e789bfd0bf,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#LexicalDiffComponent": LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e,

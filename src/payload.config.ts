@@ -29,6 +29,8 @@ import { tr } from './collections/labels'
 import { migrations } from './migrations'
 import { backupEndpoints } from './endpoints/backups'
 import { diagnosticsEndpoints } from './endpoints/diagnostics'
+import { translateEndpoints } from './endpoints/translate'
+import { withTranslateButton, withTranslateButtonGlobal } from './collections/translate'
 import { payloadLogHooks } from './lib/logBuffer'
 import { migrateOnStart } from './lib/startupMigrations'
 
@@ -68,10 +70,11 @@ export default buildConfig({
     },
   },
   // Admin side menu order: projects and team, then each page's section, then enquiries, files and users
-  collections: [Projects, People, Tags, Partners, Issues, Press, Lifestyle, Careers, LegalDocs, SocialPosts, Reviews, Leads, Consents, Media, Users],
-  globals: [Studio, PageTexts, SiteSettings],
-  // /api/v1/backups and /api/v1/diagnostics: see src/endpoints/
-  endpoints: [...backupEndpoints, ...diagnosticsEndpoints],
+  // Each with a translatable field gets «Перевести» beside «Сохранить» (src/collections/translate.ts)
+  collections: [Projects, People, Tags, Partners, Issues, Press, Lifestyle, Careers, LegalDocs, SocialPosts, Reviews, Leads, Consents, Media, Users].map(withTranslateButton),
+  globals: [Studio, PageTexts, SiteSettings].map(withTranslateButtonGlobal),
+  // /api/v1/backups, /api/v1/diagnostics and /api/v1/translate: see src/endpoints/
+  endpoints: [...backupEndpoints, ...diagnosticsEndpoints, ...translateEndpoints],
   // Payload's usual readable log, with each line also kept for the «Диагностика» page (src/lib/logBuffer.ts)
   logger: { options: { level: 'info', hooks: payloadLogHooks }, destination: defaultLoggerOptions },
   editor: lexicalEditor(),

@@ -14,6 +14,12 @@ services:
       MEDIA_DIR: /data/media
       BACKUPS_DIR: /data/backup
       BACKUP_MODE: prod
+      # Optional: AI translation in the admin ("AI translation" in the README)
+      TRANSLATE_API_KEY: ${TRANSLATE_API_KEY:-}
+      TRANSLATE_PROVIDER: ${TRANSLATE_PROVIDER:-}
+      TRANSLATE_API_URL: ${TRANSLATE_API_URL:-}
+      TRANSLATE_MODEL: ${TRANSLATE_MODEL:-}
+      TRANSLATE_SCOPE: ${TRANSLATE_SCOPE:-}
     ports:
       - '${APP_BIND:-127.0.0.1:3000}:3000'
     volumes:

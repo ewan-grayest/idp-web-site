@@ -6,6 +6,7 @@
  */
 import { normalizeSiteUrl } from './hosting'
 import { redact, secretValues } from './logBuffer'
+import { type SettingsProblem, translateSettings } from './translateSettings'
 
 export type Status = 'ok' | 'info' | 'warn' | 'error'
 export type Check = {
@@ -110,6 +111,37 @@ export function checkSettings(env: NodeJS.ProcessEnv, ctx: Context = {}): Check[
   }
 
   if (env.DISABLE_LOGGING === 'true') rows.push({ id: 'DISABLE_LOGGING', status: 'warn', key: 'loggingOff' })
+
+  // AI translation in the admin (src/lib/translateSettings.ts): optional, so «off» is only information
+  const translate = translateSettings(env)
+  const apiKey = get('TRANSLATE_API_KEY')
+  if ('problem' in translate && translate.problem === 'translateOff') rows.push({ id: 'TRANSLATE_API_KEY', status: 'info', key: 'translateOff' })
+  else {
+    // Another service may need no key: then its address alone turns translation on
+    rows.push(apiKey ? { id: 'TRANSLATE_API_KEY', status: 'ok', key: 'secretOk', vars: { length: apiKey.length } } : { id: 'TRANSLATE_API_KEY', status: 'info', key: 'translateNoKey' })
+    if ('problem' in translate) {
+      const setting: Record<SettingsProblem, string> = {
+        translateOff: 'TRANSLATE_API_KEY',
+        translateProviderInvalid: 'TRANSLATE_PROVIDER',
+        translateUrlMissing: 'TRANSLATE_API_URL',
+        translateUrlInvalid: 'TRANSLATE_API_URL',
+        translateModelMissing: 'TRANSLATE_MODEL',
+      }
+      const id = setting[translate.problem]
+      rows.push({ id, status: 'warn', key: translate.problem, vars: { value: get(id) || '—' } })
+    } else {
+      const s = translate.settings
+      const shown: [string, string][] = [
+        ['TRANSLATE_PROVIDER', s.provider],
+        ['TRANSLATE_API_URL', s.apiUrl],
+        ['TRANSLATE_MODEL', s.model],
+        ...(s.provider === 'gigachat' ? ([['TRANSLATE_SCOPE', s.scope]] as [string, string][]) : []),
+      ]
+      for (const [name, value] of shown) {
+        rows.push(get(name) ? { id: name, status: 'ok', key: 'value', vars: { value } } : { id: name, status: 'info', key: 'defaultUsed', vars: { value } })
+      }
+    }
+  }
 
   return rows
 }

@@ -11,14 +11,12 @@
 }
 .placeholder p { max-width: 480px; margin: 0; }
 .show {
-  min-height: 44px;
-  padding: 10px 16px;
-  border: 0;
-  border-radius: var(--radius);
-  background: var(--c-accent-fill);
-  color: var(--c-on-accent);
-  font: var(--t-action);
+  padding: 10px 20px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 500 14px/20px var(--font);
   cursor: pointer;
-  transition: background-color var(--d-hover);
 }
-.show:hover { background: var(--c-accent-hover); }
+.show:hover { opacity: 0.75; }

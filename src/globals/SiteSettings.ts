@@ -107,9 +107,9 @@ export const SiteSettings: GlobalConfig = {
           // Ewan, 2026-12-10: logo files for the header 0.1.1 and Home 1.1; until then both were the «ID» square
           label: tr('Логотип', 'Logo', '标志'),
           description: tr(
-            'Картинка вместо круглого знака «ID». Лучше всего PNG или WebP с прозрачным фоном или SVG, без пустых полей вокруг знака. Пустое поле: на этом месте остаётся знак «ID».',
-            'An image in place of the round «ID» mark. Best a PNG or WebP with a transparent background, or an SVG, with no empty margin around the mark. An empty field keeps the «ID» mark in that place.',
-            '用图片代替圆形“ID”标记。最好使用透明背景的 PNG、WebP 或 SVG，标志周围不留空白。字段留空：该位置仍显示“ID”标记。',
+            'Картинка вместо квадрата «ID». Лучше всего PNG или WebP с прозрачным фоном или SVG, без пустых полей вокруг знака. Пустое поле: на этом месте остаётся квадрат «ID».',
+            'An image in place of the «ID» square. Best a PNG or WebP with a transparent background, or an SVG, with no empty margin around the mark. An empty field keeps the «ID» square in that place.',
+            '用图片代替“ID”方块。最好使用透明背景的 PNG、WebP 或 SVG，标志周围不留空白。字段留空：该位置仍显示“ID”方块。',
           ),
           fields: [
             {
@@ -124,9 +124,9 @@ export const SiteSettings: GlobalConfig = {
                   admin: {
                     width: '50%',
                     description: tr(
-                      'Слева вверху на каждой странице, кроме главной и промо-видео, и в меню сайта; ведёт на главную. Шапка тёмная (графитовая) в обеих темах: логотипу нужен светлый цвет или фон, либо загрузите рядом светлый вариант. Высота 44 px, ширина до 160 px (на телефоне до 96 px). В покое серый, в цвете при наведении.',
-                      'At the top left of every page but Home and the promo video, and in the site menu; it leads Home. The header is dark (slate) in both themes: the logo needs a light colour or a background, or upload a light version beside it. 44 px high, up to 160 px wide (96 px on phones). Grey at rest, in colour when pointed at.',
-                      '显示在除首页和宣传视频外每个页面的左上角及网站菜单中；点击回到首页。页眉在两种主题下均为深色（石板灰）：标志需要浅色或底色，或在旁边上传浅色版本。高 44 px，宽不超过 160 px（手机上不超过 96 px）。平时为灰色，鼠标指向时显示彩色。',
+                      'Слева вверху на каждой странице, кроме главной и промо-видео, и в меню сайта; ведёт на главную. Высота 44 px, ширина до 160 px (на телефоне до 96 px). В покое серый, в цвете при наведении.',
+                      'At the top left of every page but Home and the promo video, and in the site menu; it leads Home. 44 px high, up to 160 px wide (96 px on phones). Grey at rest, in colour when pointed at.',
+                      '显示在除首页和宣传视频外每个页面的左上角及网站菜单中；点击回到首页。高 44 px，宽不超过 160 px（手机上不超过 96 px）。平时为灰色，鼠标指向时显示彩色。',
                     ),
                   },
                 },
@@ -134,14 +134,14 @@ export const SiteSettings: GlobalConfig = {
                   name: 'headerLogoDark',
                   type: 'upload',
                   relationTo: 'media',
-                  label: tr('Светлый вариант логотипа в шапке', 'Light header logo', '页眉标志浅色版本'),
+                  label: tr('Логотип в шапке для тёмной темы', 'Header logo for the dark theme', '深色主题的页眉标志'),
                   filterOptions: { mimeType: { contains: 'image' } },
                   admin: {
                     width: '50%',
                     description: tr(
-                      'Необязательно: светлый вариант для тёмной шапки, если «Логотип в шапке» на ней не виден. Если он есть, шапка и меню показывают его в обеих темах; без него — «Логотип в шапке».',
-                      'Optional: a light version for the dark header, for when the «Header logo» does not show on it. When there is one, the header and the menu show it in both themes; without it, the «Header logo».',
-                      '可选：用于深色页眉的浅色版本，适用于“页眉标志”在其上看不清的情况。上传后，页眉和菜单在两种主题下都显示它；未上传时显示“页眉标志”。',
+                      'Необязательно: светлый вариант, если «Логотип в шапке» не виден на тёмном фоне. Без него тёмная тема показывает «Логотип в шапке».',
+                      'Optional: a light version, for when the «Header logo» does not show on a dark background. Without it, the dark theme shows the «Header logo».',
+                      '可选：浅色版本，用于“页眉标志”在深色背景上看不清时。未上传时，深色主题显示“页眉标志”。',
                     ),
                   },
                 },

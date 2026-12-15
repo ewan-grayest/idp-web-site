@@ -2,15 +2,13 @@ import type { Media } from '@/payload-types'
 
 /**
  * Logos uploaded in «Настройки сайта и интеграции» → «Логотип» (Ewan, 2026-12-10): the header logo 0.1.1, with an
- * optional light version for the slate header (`dark`, field `headerLogoDark`), and the Home logo 1.1. Each place
- * without one keeps the round «ID» mark.
+ * optional version for the dark theme, and the Home logo 1.1. Each place without one keeps the «ID» square.
  */
 
 /** One logo file, as an <img> needs it. Width and height are the file's own, so the page keeps room for it. */
 export type Logo = { src: string; width?: number; height?: number }
 
-/** Header logo 0.1.1: `light` is the main file, `dark` the one for dark backgrounds, which the slate header always
- * uses; the same file twice when only one of the two is uploaded. */
+/** Header logo 0.1.1, one file per theme: the same file twice when only one of the two is uploaded. */
 export type HeaderLogo = { light: Logo; dark: Logo }
 
 /**

@@ -3,7 +3,7 @@ import { expect, test, type APIRequestContext } from '@playwright/test'
 import { accountFor, password } from './accounts'
 
 // Logos uploaded in «Настройки сайта и интеграции» → «Логотип» (Ewan, 2026-12-10): the header 0.1.1, with an optional
-// light version for the slate header, also in the site menu; and Home 1.1. Without them, both places keep the «ID» mark.
+// version for the dark theme, also in the site menu; and Home 1.1. Without them, both places keep the «ID» square.
 // This changes the logo for everyone, so playwright.config.ts runs this file on its own after the other tests.
 
 type Fields = { headerLogo?: number | null; headerLogoDark?: number | null; homeLogo?: number | null }
@@ -43,7 +43,7 @@ test.afterEach(async ({ request }) => {
   for (const id of uploaded.splice(0)) await request.delete(`/api/v1/media/${id}`)
 })
 
-test('Without uploaded logos, the header and Home keep the «ID» mark', async ({ page }) => {
+test('Without uploaded logos, the header and Home keep the «ID» square', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('[data-spec="1.1"]')).toHaveText('ID')
   await expect(page.locator('[data-spec="1.1"] img')).toHaveCount(0)
@@ -52,7 +52,7 @@ test('Without uploaded logos, the header and Home keep the «ID» mark', async (
   await expect(page.locator('header [data-spec="0.1.1"] img')).toHaveCount(0)
 })
 
-test('The Home logo replaces the mark in the middle of Home and still opens Studio', async ({ page, request }) => {
+test('The Home logo replaces the square in the middle of Home and still opens Studio', async ({ page, request }) => {
   const home = await upload(request, 'e2e-home-logo.svg', svg('#f5f2ec', 300, 120))
   await setLogos(request, { homeLogo: home.id })
 
@@ -77,29 +77,35 @@ test('The Home logo replaces the mark in the middle of Home and still opens Stud
   await expect(page).toHaveURL(/\/studio$/)
 })
 
-test('The header logo shows on every page and in the menu; the slate header shows the light version in both themes', async ({ page, request }) => {
-  // The header is slate in both themes since the editorial studio design (Ewan, 2026-12-10), so the light version made
-  // for dark backgrounds («Светлый вариант логотипа в шапке», field headerLogoDark) wins whenever there is one
-  const main = await upload(request, 'e2e-logo-main.svg', svg('#1c1b19', 200, 60))
-  const light = await upload(request, 'e2e-logo-light.svg', svg('#e6e1d8', 200, 60))
-  await setLogos(request, { headerLogo: main.id, headerLogoDark: light.id })
+test('The header logo shows on every page and in the menu, one file for each theme', async ({ page, request }) => {
+  const light = await upload(request, 'e2e-logo-light.svg', svg('#1c1b19', 200, 60))
+  const dark = await upload(request, 'e2e-logo-dark.svg', svg('#e6e1d8', 200, 60))
+  await setLogos(request, { headerLogo: light.id, headerLogoDark: dark.id })
 
   await page.emulateMedia({ colorScheme: 'light' })
   await page.goto('/studio')
   const logo = page.locator('header [data-spec="0.1.1"]')
-  const shown = logo.locator(`img[src="${light.url}"]`)
-  await expect(shown).toBeVisible()
-  await expect(logo.locator('img')).toHaveCount(1)
+  const forLight = logo.locator(`img[src="${light.url}"]`)
+  const forDark = logo.locator(`img[src="${dark.url}"]`)
+  await expect(forLight).toBeVisible()
+  await expect(forDark).toBeHidden()
   await expect(logo).toHaveAttribute('aria-label', 'ID project, на главную')
-  // A tap target, and as high as the mark it replaces
-  const box = (await shown.boundingBox())!
+  // A tap target, and as high as the square it replaces
+  const box = (await forLight.boundingBox())!
   expect(box.height).toBeGreaterThanOrEqual(44)
   expect(box.width).toBeLessThanOrEqual(160.5)
 
-  // The same in the dark theme
+  // The system's dark setting, with no theme picked on the site: CSS alone swaps the files
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await expect(forDark).toBeVisible()
+  await expect(forLight).toBeHidden()
+
+  // The theme picked on the site wins over the system. The theme button reads the system setting as the page loads
+  await page.reload()
   await page.locator('header [data-theme-switch]').click()
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-  await expect(shown).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await expect(forLight).toBeVisible()
+  await expect(forDark).toBeHidden()
 
   // The site menu shows the same logo
   await page.locator('[data-site-menu]').click()
@@ -110,7 +116,7 @@ test('The header logo shows on every page and in the menu; the slate header show
   await expect(page).toHaveURL(/\/$/)
 })
 
-test('A header logo without a light version shows in both themes', async ({ page, request }) => {
+test('A header logo without a dark version shows in both themes', async ({ page, request }) => {
   const only = await upload(request, 'e2e-logo-only.svg', svg('#8dc63f', 160, 60))
   await setLogos(request, { headerLogo: only.id })
 

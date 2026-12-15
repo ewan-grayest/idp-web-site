@@ -35,10 +35,6 @@ const en: Dictionary = {
     inProgress: 'This page is in progress.',
     back: 'Back',
   },
-  closing: {
-    title: 'Let’s talk about your interior',
-    note: 'Leave your email address and we’ll write back with the details.',
-  },
   kinds: {
     residential: 'Residential project',
     public: 'Public project',

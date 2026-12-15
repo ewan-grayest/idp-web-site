@@ -31,4 +31,7 @@ await client.end()
 '
 # Migrations apply as it starts; the samples are only added where missing
 npx payload run scripts/seed.ts
+# «Перевести» in the admin talks to a stand-in translation service, never a real one
+export TRANSLATE_PROVIDER=openai TRANSLATE_API_URL=http://127.0.0.1:3199/v1 TRANSLATE_MODEL=e2e-mock TRANSLATE_API_KEY=e2e-key
+node tests/e2e/mock-translator.mjs &
 exec npx next dev --port 3100

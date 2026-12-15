@@ -24,7 +24,7 @@ export const logStartedAt = () => store().startedAt
 
 /** The values to blank out of log lines and the settings list: secrets and the database password */
 export function secretValues(env: NodeJS.ProcessEnv = process.env) {
-  const values = [env.PAYLOAD_SECRET, env.POSTGRES_PASSWORD]
+  const values = [env.PAYLOAD_SECRET, env.POSTGRES_PASSWORD, env.TRANSLATE_API_KEY]
   for (const uri of [env.DATABASE_URI, env.DATABASE_URL]) {
     try {
       const password = uri ? new URL(uri).password : ''

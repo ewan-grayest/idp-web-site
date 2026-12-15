@@ -86,6 +86,13 @@ describe('diagnostics texts', () => {
       good,
       {} as NodeJS.ProcessEnv,
       { ...good, PAYLOAD_SECRET: EXAMPLE_SECRET, NEXT_PUBLIC_SITE_URL: 'example.ru', KEEP_LAST: 'x', DISABLE_LOGGING: 'true' },
+      // AI translation: on, and each way it can be set wrong
+      { ...good, TRANSLATE_API_KEY: 'key' },
+      { ...good, TRANSLATE_PROVIDER: 'openai', TRANSLATE_API_URL: 'http://localhost:11434/v1', TRANSLATE_MODEL: 'qwen3' },
+      { ...good, TRANSLATE_PROVIDER: 'other', TRANSLATE_API_KEY: 'key' },
+      { ...good, TRANSLATE_PROVIDER: 'openai', TRANSLATE_API_KEY: 'key' },
+      { ...good, TRANSLATE_PROVIDER: 'openai', TRANSLATE_API_URL: 'nope' },
+      { ...good, TRANSLATE_PROVIDER: 'openai', TRANSLATE_API_URL: 'http://localhost:11434/v1' },
     ]
     const keys = new Set(envs.flatMap((env) => checkSettings(env).map((c) => c.key)))
     for (const [lang, t] of Object.entries(diagnosticsTexts)) {

@@ -27,7 +27,7 @@ src/
   app/(payload)/             admin, REST and GraphQL; has its own root layout
   collections/ globals/      Payload schema; labels.ts, localized.ts, preview.ts are helpers
   components/                admin collection home person project promo shared shell studio pages
-  endpoints/                 /api/v1/backups, /api/v1/diagnostics
+  endpoints/                 /api/v1/backups, /api/v1/diagnostics, /api/v1/translate
   instrumentation.ts         keeps recent log lines for the diagnostics page
   i18n/                      locales, dictionaries, Link, server and client helpers
   lib/                       data access and pure logic
@@ -121,6 +121,7 @@ On the public site, client code reaches the API in only two places: header searc
 
 - **Interface text**: `src/i18n/dictionaries/`. `ru.ts` defines the `Dictionary` type, so missing keys fail `npm run lint`, and `tests/unit/locales.test.ts` checks them too. All dictionaries are bundled together. `zh` is a draft needing native review.
 - **Content**: Payload `localized` fields with `fallback: true`, so untranslated text shows in Russian.
+- **AI translation**: «Перевести» on every entry with a localized text, text area or rich text fills the other languages from the one being edited (README, "AI translation"). `collections/translate.ts` adds the button wherever `hasTranslatableFields` finds such a field; `lib/translateFields.ts` (pure) lists the texts, rich text one paragraph at a time with `<x1>…</x1>` around formatted words, and builds the data to save; `lib/translatePrompt.ts` (pure) batches them at about 3000 characters with their place on the site and reads the JSON answer; `lib/translateService.ts` calls GigaChat or an OpenAI-compatible API; `lib/translateJobs.ts` runs one task at a time in the background. Each language is read with `fallbackLocale: false` and saved through the local API as the signed-in user, with only the top-level fields that got a translation. Rows of non-localized arrays (photos, hotspots, achievements) are matched by id. A localized array, group, tab or blocks field and any upload are left alone; none of the first kind exists yet.
 - **Admin interface**: ru, en, zh, independent of the content language.
 - **Metadata**: `layout.tsx` emits canonical and `hreflang` alternates per locale from `x-idp-path`.
 
@@ -145,6 +146,7 @@ Base `/api/v1`, chosen so a client area can be added later without breaking URLs
 - **`POST /api/v1/leads`**: the public enquiry endpoint. Body: `email`, `consent`, `originUrl`, optional `context`, `entity`, `locale`. No rate limiting or captcha.
 - **`/api/v1/backups`**: signed-in admins only (`guarded` in `src/endpoints/backups.ts`). Long tasks run in the background; the page follows their steps at `GET /backups/job/:id`, which needs no sign-in, only the task's random id: a restore replaces the accounts the sign-in is checked against, and the restarted site answers 404 for a task it doesn't know. `POST /backups/job/:id/cancel` (signed in) stops a task, a restore only until it switches the database. `POST /backups/:name/restore` takes `{ confirm: <name>, safety?: true }`; only `safety: true` saves the «До восстановления» backup first. Tasks report `detail` (how the current step is getting on) and `cancellable`, and answers carry the server's `now` for the elapsed time. Every PostgreSQL tool runs with connection time limits (`toolUrl`) and is stopped after 10 minutes without output (`QUIET_LIMIT_MS`), so no task waits forever.
 - **`GET /api/v1/diagnostics`**: signed-in admins only. Settings with secrets blanked out, live checks and the kept log lines (`src/endpoints/diagnostics.ts`).
+- **`/api/v1/translate`**: signed-in staff only (`src/endpoints/translate.ts`). `GET` says whether translation is set up (`enabled`, `provider`, `model`, or the `problem` key), never the key. `POST` takes `{ collection, id }` or `{ global }`, `from`, `to[]`, `mode` (`empty` or `all`) and an optional `hint`, and answers 202 with the task; `GET /translate/job/:id` follows it, language by language (`waiting`, `running` with `part`/`parts`, `done` with `written`/`missed`, `nothing`, `failed` with an error key). Tasks live in memory for an hour.
 
 Search (`Header.tsx`) queries `projects.title` and `people.name` through REST with `like`, in the visitor's language and Russian. It does not cover partners, articles or entries.
 
@@ -158,6 +160,7 @@ Search (`Header.tsx`) queries `projects.title` and `people.name` through REST wi
 - `media/*`, for «Фото и видео»: `ThumbModeSwitch` above the list (`beforeListTable`; square or as the file, kept in `localStorage`), `MediaCell` in place of Payload's file name cell (thumbnail, full screen button; links to the file, or picks it in a file picker through `useListDrawerContext`), `MediaLightbox` (full screen), `CropGrid` (the `cropGrid` UI field: focal point and the site's crops, writing `focalX`/`focalY`, so saving stores the point without remaking the image sizes; Payload's `uploadEdits` too, once its own focal point editor has set one, since that would win on save).
 - `MaintenanceNav`: the «Обслуживание» menu group with «Резервные копии» and «Диагностика».
 - `backups/*`: the `/admin/backups` view.
+- `translate/*`: «Перевести» in each entry's document controls (`beforeDocumentControls`) and its drawer: target languages from `config.localization`, mode, note, progress, and a link to each language's version of the entry.
 - `diagnostics/*`: the `/admin/diagnostics` view: server facts, live checks (database and its version, pending migrations, upload and backup folders writable with free space, `pg_dump`, age of the latest backup), every setting the site reads with what is missing or wrong (`lib/diagnostics.ts`, pure), and the latest log lines. «Скопировать отчёт» puts it all in one text, secrets hidden, for the developer.
 
 **Log lines** are kept in memory, up to 500 since the last start (`lib/logBuffer.ts`): `instrumentation.ts` copies `console` into it, and Payload's logger is configured with a Pino `logMethod` hook that does the same while still writing Payload's usual readable output. `PAYLOAD_SECRET`, the database password and any password in an address are replaced by `***` before a line is kept. Older lines, and anything printed before Node starts (`entrypoint.sh`), are only in the host's log.
@@ -178,6 +181,7 @@ Full database and media backups, as one `.tar` format shared by the admin page a
 | `MEDIA_DIR` | App | Upload folder. `/data/media` in every container; empty in dev, so `media/` (`lib/dataDirs.ts`) |
 | `BACKUPS_DIR`, `BACKUP_MODE`, `KEEP_LAST`, `KEEP_MONTHLY`, `PG_BIN_DIR`, `BACKUPS_HOST_LABEL` | Backups | See `lib/backups.ts` |
 | `SITE_DOMAIN`, `POSTGRES_PASSWORD`, `APP_BIND` | `deploy/` | Production only |
+| `TRANSLATE_API_KEY`, `TRANSLATE_PROVIDER`, `TRANSLATE_API_URL`, `TRANSLATE_MODEL`, `TRANSLATE_SCOPE` | AI translation | Optional; see `lib/translateSettings.ts` and README "AI translation". The key is hidden in kept log lines |
 | `CONTENT_DIR` | Import scripts | Path to `content-source` |
 | `BASE_URL`, `PW_CHROMIUM`, `E2E_ADMIN_EMAIL`, `E2E_ADMIN_PASSWORD` | Playwright | Optional |
 
@@ -206,9 +210,9 @@ Development never pushes the schema (`push: false`): `npm run dev` and `./start.
 
 ## Testing
 
-**Unit** (`tests/unit`, node environment): routes, locales, leads, short codes, admin labels, hosting settings, the diagnostics settings check and log buffer, startup migrations, crops and photo tags.
+**Unit** (`tests/unit`, node environment): routes, locales, leads, short codes, admin labels, hosting settings, the diagnostics settings check and log buffer, startup migrations, crops, photo tags, and AI translation (fields, prompt, settings, and both services against a local stand-in).
 
-**End to end** (`tests/e2e`): runs against its own site on port 3100, started by `scripts/e2e-server.sh` unless `BASE_URL` is set: a dev server with its own database (`idp_e2e` on the local PostgreSQL, created when missing, or `E2E_DATABASE_URI`), uploads and backups (`.e2e/`), filled by `scripts/seed.ts`. Never port 3000 or the `idp` database: the tests sign in, change site-wide settings, add and delete projects and make backups, and they used to do it to the site `./start.sh` runs. Next.js allows one dev server per folder, so stop `npm run dev` first. The browser locale is `ru-RU`, otherwise the proxy would redirect to `/en`. `global-setup.ts` creates one admin per Playwright project, because Payload keeps sessions on the user row and concurrent logins as one user would drop each other.
+**End to end** (`tests/e2e`): runs against its own site on port 3100, started by `scripts/e2e-server.sh` unless `BASE_URL` is set: a dev server with its own database (`idp_e2e` on the local PostgreSQL, created when missing, or `E2E_DATABASE_URI`), uploads and backups (`.e2e/`), filled by `scripts/seed.ts`, and pointed at a stand-in translation service on port 3199 (`tests/e2e/mock-translator.mjs`, which marks each text `[EN]` or `[ZH]`), never a real one. Never port 3000 or the `idp` database: the tests sign in, change site-wide settings, add and delete projects and make backups, and they used to do it to the site `./start.sh` runs. Next.js allows one dev server per folder, so stop `npm run dev` first. The browser locale is `ru-RU`, otherwise the proxy would redirect to `/en`. `global-setup.ts` creates one admin per Playwright project, because Payload keeps sessions on the user row and concurrent logins as one user would drop each other.
 
 | Project | Runs |
 |---|---|
@@ -233,4 +237,5 @@ Run TypeScript ones with `npx payload run <file>`. All import scripts are additi
 ## Known gaps
 
 - `POST /leads` has no rate limiting or spam protection, and leads send no notification; staff read them in the admin.
+- AI translation is checked against a stand-in only: a real GigaChat key has to be tried on the host. Translation tasks live in memory, so a restart loses their progress (saved languages stay saved).
 - Placeholders in `lib/site.ts`: Facebook URL. The map point and legal drafts need checking.

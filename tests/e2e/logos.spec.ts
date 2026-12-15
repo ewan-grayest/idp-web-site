@@ -100,9 +100,12 @@ test('The header logo shows on every page and in the menu, one file for each the
   await expect(forDark).toBeVisible()
   await expect(forLight).toBeHidden()
 
-  // The theme picked on the site wins over the system. The theme button reads the system setting as the page loads
+  // The theme picked on the site wins over the system. The theme button reads the system setting as the page loads,
+  // once its script runs: until then it offers the dark theme, so wait for it to offer the light one before clicking
   await page.reload()
-  await page.locator('header [data-theme-switch]').click()
+  const themeSwitch = page.locator('header [data-theme-switch]')
+  await expect(themeSwitch).toHaveAttribute('aria-label', 'Светлая тема')
+  await themeSwitch.click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   await expect(forLight).toBeVisible()
   await expect(forDark).toBeHidden()

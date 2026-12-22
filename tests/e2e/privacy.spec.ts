@@ -126,3 +126,24 @@ test('A review without the publication consent is refused', async ({ request }) 
   })
   expect(res.status()).toBe(400)
 })
+
+test('Pages and the consent log in the admin load nothing from outside except VK and Yandex', async ({ page }, testInfo) => {
+  test.slow()
+  const outside: string[] = []
+  const own = new URL(testInfo.project.use.baseURL!).host
+  page.on('request', (r) => {
+    const url = new URL(r.url())
+    if (/^https?:$/.test(url.protocol) && url.host !== own && !/(^|\.)(vk\.(com|ru)|yandex\.(ru|net))$/.test(url.hostname)) outside.push(r.url())
+  })
+  for (const path of ['/', '/studio', '/projects', '/partners', '/press', '/legal']) {
+    await page.goto(path)
+    await page.waitForLoadState('load')
+  }
+
+  await page.request.post('/api/v1/consents', { data: { decision: 'necessary-only', originUrl: '/studio', locale: 'ru' } })
+  const [record] = (await latestConsents(page.request, testInfo.project.name, { purpose: 'cookies' })) as (ConsentDoc & { id: number })[]
+  await page.goto(`/admin/collections/consents/${record.id}`)
+  // Payload's own json field would fetch the Monaco editor from cdn.jsdelivr.net here
+  await expect(page.locator('#field-documents pre')).toContainText('"slug": "privacy"')
+  expect(outside).toEqual([])
+})

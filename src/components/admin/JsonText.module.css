@@ -1,0 +1,9 @@
+.text {
+  margin: 0;
+  padding: 12px 15px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: var(--theme-elevation-800);
+  background: var(--theme-elevation-50);
+  border: 1px solid var(--theme-elevation-150);
+}

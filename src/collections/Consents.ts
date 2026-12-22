@@ -122,6 +122,7 @@ export const Consents: CollectionConfig = {
       label: tr('Версии документов', 'Document versions', '文件版本'),
       admin: {
         ...readOnly,
+        components: { Field: '/components/admin/JsonText#JsonText' },
         description: tr(
           'Документы из «Юридические документы», показанные посетителю: дата изменения и отпечаток текста (SHA-256). Прежние тексты хранятся в истории версий документа.',
           'Documents from «Legal documents» shown to the visitor: last change and text fingerprint (SHA-256). Earlier texts are kept in each document’s version history.',
